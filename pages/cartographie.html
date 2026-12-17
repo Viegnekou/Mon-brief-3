@@ -1,43 +1,148 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Cartographier une parcelle agricole avec un drone et un GPS : planification de la mission, collecte et traitement des données.">
   <title>Cartographie — CartoDrone</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en-tete">
+
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
+      <img src="../images/logo.png" alt="Logo CartoDrone">
+    </a>
+    <button type="button" id="bouton-menu" class="bouton-menu"
+            aria-expanded="false" aria-controls="menu-principal">
+      ☰ Menu
+    </button>
+    <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html" aria-current="page">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../pages/analyses.html">Analyses</a></li>
+        <li><a href="../pages/fosse.html">Fosse</a></li>
+        <li><a href="../pages/cartographie.html" aria-current="page">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco">Recommandation</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
-
+  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-    <h1>Cartographie de la parcelle par drone</h1>
 
-    <!-- TODO :
-      Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
-      planification de la mission, collecte, traitement, carte obtenue et surface.
-      Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-cartographie.md.
-    -->
+    <!-- ===== HERO ===== -->
+    <section class="hero hero-page">
+
+      <img src="../images/Drone carto.jpg" alt="Drone de cartographie en vol">
+
+      <div class="hero-texte">
+        <h1>La cartographie<br>par drone</h1>
+        <p class="accroche">Lire les Données<br>Comprendre le Territoire</p>
+        <p>Une vue d'ensemble pour mesurer, localiser et mieux comprendre la variabilité du terrain.</p>
+        <a class="bouton-principal" href="#mission">Explorer une mission CartoDrone</a>
+        <a class="bouton-principal bleu" href="#galerie">Voir sur le terrain ↗</a>
+      </div>
+    </section>
+    <!-- ===== MISSION ===== -->
+    <section class="bande claire deux centre" id="mission">
+      <div>
+        <h2>Comment se déroule<br>une mission CartoDrone ?</h2>
+        <a class="lien" href="#donnees">Consulter les données cartographiques ↗</a>
+      </div>
+
+      <div class="accordeon">
+        <details>
+          <summary><span>01</span> Préparer la mission</summary>
+          <p>Délimiter la parcelle, vérifier la météo et planifier le vol.</p>
+        </details>
+        <details>
+          <summary><span>02</span> Collecter les données</summary>
+          <p>Survoler la parcelle et prendre des photos qui se recouvrent.</p>
+        </details>
+        <details>
+          <summary><span>03</span> Observer et prélever</summary>
+          <p>Vérifier les zones sur le terrain et creuser la fosse.</p>
+        </details>
+        <details>
+          <summary><span>04</span> Analyser et interpréter</summary>
+          <p>Assembler l'orthomosaïque et lire les résultats.</p>
+        </details>
+        <details>
+          <summary><span>05</span> Accompagner le choix de culture</summary>
+          <p>Utiliser les analyses dans l'outil de recommandation.</p>
+        </details>
+      </div>
+
+    </section>
+
+    <!-- ===== GALERIE ===== -->
+    <section class="bande sombre galerie-bloc" id="galerie">
+
+      <p class="oeil">Missions effectuées</p>
+
+      <div class="deux">
+        <h2>Nos Missions<br>Notre Galerie De<br>Cartographie</h2>
+        <p>Explorez la galerie des différentes missions de cartographie effectuées. Découvrez les orthomosaïques et les analyses de terrain réalisées par nos soins.</p>
+      </div>
+
+      <div class="galerie">
+  <figure class="palette">
+    <img src="../images/galerie-1.jpg" alt="Photo de mission 1">
+  </figure>
+  <figure class="palette">
+    <img src="../images/galerie-2.jpg" alt="Photo de mission 2">
+  </figure>
+  <figure class="palette">
+    <img src="../images/galerie-3.jpg" alt="Photo de mission 3">
+  </figure>
+  <figure class="palette">
+    <img src="../images/galerie-4.jpg" alt="Photo de mission 4">
+  </figure>
+  <figure class="palette">
+    <img src="../images/galerie-5.jpg" alt="Photo de mission 5">
+  </figure>
+  <figure class="palette">
+    <img src="../images/galerie-6.jpg" alt="Photo de mission 6">
+  </figure>
+</div>
+
+    </section>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
+        <img src="../images/logo.png" alt="Logo CartoDrone">
+      </a>
+      <p>
+        <strong>VIEGNEKOU Koffi Bogar</strong><br>
+        Brief 3<br>
+        Décembre 2026
+      </p>
+    </div>
+
+    <p class="liens-pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+    </div>
+
   </footer>
+
 </body>
 </html>

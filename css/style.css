@@ -18,21 +18,567 @@
    ========================================================= */
 
 /* ===== VARIABLES : charte graphique ===== */
+:root {
+  --couleur-principale: #000000;    
+  --couleur-secondaire: #ffe3e5;     
+  --couleur-accent: #d90000;          
+  --couleur-marine: #062a6f;       
+  --couleur-bordeaux: #1c0003;      
+  --couleur-texte: #1b1b1b;          
+  --couleur-texte-clair: #f8f9fa;   
+  --couleur-carte: #ffffff;          
+  --couleur-bordure: #dee2e6;         
 
+  --police-titres: "Barlow", Georgia, serif;
+  --police-texte: "Barlow", "Segoe UI", system-ui, sans-serif;
+
+  --rayon: 0.25rem;                   
+  --espace: 1rem;                    
+  --ombre: 0 2px 8px rgba(0,0,0,0.08);
+  --largeur-max: 1200px;              
+
+  --marge: max(1.25rem, calc((100% - var(--largeur-max)) / 2));
+
+  --taille-h1: clamp(2.25rem, 4.6vw, 4rem);
+  --taille-h2: clamp(1.875rem, 3.4vw, 3rem);
+  --taille-h3: 1.25rem;
+  --taille-texte: 1rem;
+  --taille-petit: 0.875rem;
+}
 
 /* ===== BASE ===== */
-
-
-/* ===== EN-TÊTE ET MENU ===== */
-
-
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Barlow", sans-serif;
+  font-size: 16px;
+  color: #1b1b1b;
+  background: #ffffff;
+}
+h1, h2, h3, h4 {
+  font-family: "Barlow", sans-serif;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+h1 {
+  font-size: 48px;
+}
+h2 {
+  font-size: 36px;
+}
+h3 {
+  font-size: 20px;
+}
+h4 {
+  font-size: 18px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid #d90000;
+  outline-offset: 2px;
+}
+.en-tete {
+  background: #000000;
+  color: #ffffff;
+  padding: 12px 20px;
+}
+.logo {
+  display: inline-block;
+  text-decoration: none;
+}
+.logo img {
+  height: 52px;
+  width: auto;
+  display: block;
+}
+.menu-principal ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.menu-principal a {
+  display: block;
+  padding: 6px 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+.menu-principal .lien-reco {
+  background: #d90000;
+}
+.menu-principal a:hover {
+  text-decoration: underline;
+}
+/* ===== 6. BOUTON MENU (mobile) ===== */
+.bouton-menu {
+  display: none;
+  background: #000000;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.js .bouton-menu {
+  display: block;
+}
+.js .menu-principal {
+  display: none;
+}
+.js .menu-principal.ouvert {
+  display: block;
+}
+.js .menu-principal.ouvert ul {
+  flex-direction: column;
+}
 /* ===== CONTENU ===== */
+.bande {
+  padding: 64px 20px;
+}
+.claire {
+  background: #ffffff;
+}
+.gr / .grise {
+  background: #f5f5f5;
+}
+.bande {
+  padding: 64px 20px;
+}
+.claire {
+  background: #ffffff;
+}
+.rose {
+  background: #ffe3e5;
+}
+.sombre {
+  background: #000000;
+  color: #ffffff;
+}
+.nuit {
+  background: #0c0d11;
+  color: #ffffff;
+}
+.marine {
+  background: #062a6f;
+  color: #ffffff;
+}
+.deux,.duo,.trois,.categories,.grille-palettes,.contact {
+  display: grid;
+  gap: 32px;
+}
+.centre {
+  align-items: center;
+}
+.oeil {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: #062a6f;
+  margin: 0 0 24px;
+}
+.sombre .oeil,
+.nuit .oeil,
+.marine .oeil {
+  color: #b9c2d6;
+}
+h2 em,
+.titre-xl em,
+.rouge {
+  font-style: normal;
+  color: #d90000;
+}
+.titre-xl {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 16px;
+}
+.chapo {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.gris {
+  color: #666666;
+  max-width: 576px;
+}
+.accroche {
+  font-size: 36px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+.lien {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.hero {
+  position: relative;
+  height: 450px;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+}
+.hero > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.diapo {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.diapo.actif {
+  opacity: 1;
+}
+.fleches {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  display: flex;
+  gap: 16px;
+}
+.fleches button {
+  border: 1px solid #ffffff;
+  font-size: 20px;
+}
+.bouton-principal {
+  display: inline-block;
+  background: #d90000;
+  color: #ffffff;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  margin-top: 12px;
+}
+.bouton-principal:hover {
+  background: #000000;
+}
+.bleu {
+  background: #062a6f;
+}
+.onglets {
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+}
+.onglets-boutons {
+  display: grid;
+}
+.onglet {
+  background: transparent;
+  color: #666666;
+  text-align: left;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-left: 2px solid #dee2e6;
+  cursor: pointer;
+}
+.onglet.actif {
+  background: #ffffff;
+  border-left-color: #d90000;
+  color: #d90000;
+}
+.panneau {
+  display: none;
+}
+.panneau.actif {
+  display: block;
+}
+.rouge {
+  color: #d90000;
+}
+.palette-reco {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 20px;
+  font-size: 14px;
+}
+.palette-reco:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.galerie {
+  display: grid;
+  gap: 16px;
+}
+.palette {
+  display: grid;
+  place-items: center;
+  height: 200px;
+  margin: 0;
+  background: #d9d9d9;
+  color: #333333;
+}
+.galerie .palette:hover {
+  background: #cccccc;
+}
+/* ===== 14. ACCORDÉONS ===== */
+.accordeon details {
+  border-top: 1px solid #999999;
+  padding: 16px 0;
+}
 
+.accordeon details:last-child {
+  border-bottom: 1px solid #999999;
+}
+
+.accordeon summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.accordeon summary span {
+  color: #d90000;
+  margin-right: 16px;
+}
+.defilement {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  color: #1b1b1b;
+}
+th, td {
+  border: 1px solid #dee2e6;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background: #ffe3e5;
+}
+caption {
+  font-style: italic;
+  text-align: left;
+}
+/* ===== 15. FORMULAIRES ===== */
+.cadre {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  padding: 32px 24px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #999999;
+  background: #ffffff;
+  width: 100%;
+}
+
+button {
+  font: inherit;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d90000;
+}
+
+.cadre button[type="submit"] {
+  background: #d90000;
+}
+
+.cadre button[type="submit"]:hover {
+  background: #000000;
+}
+
+/* ===== PAGE CARTOGRAPHIE ===== */
+
+/* Le grand hero avec texte par-dessus l'image */
+.hero-page {
+  height: 550px;
+  display: grid;
+  align-items: center;
+}
+
+.hero-texte {
+  position: relative;
+  padding: 48px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+}
+
+.hero-texte h1 {
+  color: #ffffff;
+  margin-bottom: 16px;
+}
+
+.hero-texte p {
+  margin: 0 0 16px;
+}
+
+.hero-texte .bouton-principal {
+  margin-right: 8px;
+}
+
+/* Les accordéons au survol */
+.accordeon summary:hover {
+  color: #d90000;
+}
+
+/* Enlever le triangle devant les accordéons */
+.accordeon summary {
+  list-style: none;
+}
+
+.accordeon summary::-webkit-details-marker {
+  display: none;
+}
+
+
+.complement {
+  padding: 24px 0;
+  border-top: 1px solid #dee2e6;
+}
+
+.complement summary {
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.complement h2 {
+  margin-top: 32px;
+}
+
+.complement p {
+  max-width: 800px;
+}
+
+/* Images dans la galerie */
+.palette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 /* ===== FORMULAIRES ===== */
 
 
 /* ===== PIED DE PAGE ===== */
 
+.pied {
+  background: #000000;
+  color: #ffffff;
+  padding: 48px 20px;
+  display: grid;
+  gap: 32px;
+  font-size: 14px;
+}
+
+.pied a {
+  text-decoration: none;
+}
+
+.pied .logo img {
+  height: 96px;
+  width: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.liens-pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 0;
+}
+
+.reseaux-image {
+  height: 48px;
+  width: auto;
+  display: block;
+  margin-top: 16px;
+}
+
+
+
 
 /* ===== RESPONSIVE ===== */
+@media (min-width: 640px) {
+  .deux,
+  .duo,
+  .grille-palettes,
+  .galerie {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pied {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  .en-tete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bouton-menu {
+    display: none;
+  }
+
+  .menu-principal {
+    display: block;
+  }
+
+  .menu-principal ul {
+    margin: 0;
+  }
+
+  .onglets {
+    grid-template-columns: 200px 1fr;
+  }
+
+  .trois {
+    grid-template-columns: 2fr 1.3fr 1.1fr;
+  }
+
+  .contact {
+    grid-template-columns: 2fr 3fr;
+  }
+}

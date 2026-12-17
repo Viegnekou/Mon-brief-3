@@ -1,44 +1,281 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et outil de recommandation de cultures.">
   <title>Accueil — CartoDrone</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
+
   <script src="js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="en-tete">
+
+    <a class="logo" href="index.html" aria-label="CartoDrone, accueil">
+      <img src="images/Logo.png" alt="Logo CartoDrone">
+    </a>
+
+    <button type="button" id="bouton-menu" class="bouton-menu"
+            aria-expanded="false" aria-controls="menu-principal">
+      ☰ Menu
+    </button>
+
+    <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="index.html" aria-current="page">Accueil</a></li>
+        <li><a href="pages/analyses.html">Analyses</a></li>
+        <li><a href="pages/fosse.html">Fosse</a></li>
         <li><a href="pages/cartographie.html">Cartographie</a></li>
-        <li><a href="pages/fosse.html">Fosse pédologique</a></li>
-        <li><a href="pages/analyses.html">Analyses du sol</a></li>
-        <li><a href="pages/recommandation.html">Recommandation</a></li>
         <li><a href="pages/a-propos.html">À propos</a></li>
+        <li><a href="pages/recommandation.html" class="lien-reco">Recommandation</a></li>
         <li><a href="pages/contact.html">Contact</a></li>
       </ul>
     </nav>
+
   </header>
 
+  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-    <h1>CartoDrone</h1>
 
-    <!-- TODO :
+    <!-- ===== CARROUSEL (HERO) ===== -->
+    <section class="hero carrousel">
 
-      Présentez le projet et son intérêt : à quoi sert ce site, pour qui
-      (futurs élèves du cours de pédologie, agriculteurs), ce qu'on y apprend.
-      Donnez un accès direct aux trois catégories (cartographie, fosse,
-      analyses du sol) et à l'outil de recommandation. Contact 
-    -->
+      <img class="diapo actif" src="images/Drone Hero.jpg" alt="Drone survolant une parcelle agricole">
+      <img class="diapo" src="images/hero-2.jpg" alt="Parcelle découpée en zones homogènes">
+      <img class="diapo" src="images/hero-3.jpg" alt="Fosse pédologique et horizons du sol">
+
+      <div class="fleches">
+        <button type="button" id="diapo-precedente" aria-label="Image précédente">←</button>
+        <button type="button" id="diapo-suivante" aria-label="Image suivante">→</button>
+      </div>
+
+    </section>
+
+    <!-- ===== CATÉGORIES ===== -->
+    <section class="categories">
+
+      <!-- Carte 1 : Cartographie -->
+      <article class="carte bande claire deux">
+
+        <div>
+          <p class="oeil">Cartographie topographique par drone</p>
+          <h2>
+            Lire les données<br>
+            Comprendre le <em>territoire</em>
+          </h2>
+        </div>
+
+        <div>
+          <p class="chapo">
+            La cartographie par drone repose sur la planification du vol,
+            la production d'une orthomosaïque, la mesure de la surface de la parcelle
+            et le repérage des zones homogènes.
+          </p>
+          <p class="gris">
+            Les photos sont ensuite assemblées pour produire une orthomosaïque,
+            image unique et fidèle du terrain. Ces informations guident
+            l'échantillonnage du sol et les recommandations agronomiques.
+          </p>
+          <a class="bouton-principal" href="pages/cartographie.html">Explorer la cartographie</a>
+        </div>
+
+      </article>
+
+      <!-- Carte 2 : Fosse -->
+      <article class="carte bande nuit trois">
+
+        <div>
+          <p class="oeil">Réalisation d'une fosse pédologique</p>
+          <h2>
+            Qu'est-ce qu'une<br>
+            <em>fosse pédologique ?</em>
+          </h2>
+          <p>
+            Une fosse pédologique est une tranchée qui permet d'observer les horizons du sol :
+            couleur, texture, structure et présence de racines.
+            Elle sert aussi à prélever des échantillons pour les analyses.
+          </p>
+          <a class="lien" href="pages/fosse.html">Observer les horizons ↗</a>
+        </div>
+
+        <div class="colonne">
+          <h3>Préparation et sécurisation</h3>
+          <ul>
+            <li>Dimensions prévues : 1,20 × 0,80 × 1,20 m.</li>
+            <li>Volume estimé : 1,152 m³.</li>
+            <li>Balisage de la zone et présence d'un adulte responsable.</li>
+          </ul>
+        </div>
+
+        <div class="colonne">
+          <h3>Creusement et observation</h3>
+          <p>Évacuation de la terre et observation de la paroi propre.</p>
+        </div>
+
+      </article>
+
+      <!-- Carte 3 : Analyses (avec onglets) -->
+      <article class="carte bande grise">
+
+        <p class="oeil">Les analyses physico-chimiques du sol</p>
+        <h2>
+          Connaître les propriétés<br>
+          et les éléments nutritifs
+        </h2>
+        <p class="gris">
+          Transformer les résultats de laboratoire en informations utiles
+          à la conduite des cultures.
+        </p>
+
+        <div class="onglets">
+
+          <div>
+            <div class="onglets-boutons">
+              <button type="button" class="onglet actif" aria-pressed="true" data-cible="panneau-0">Pourquoi analyser</button>
+              <button type="button" class="onglet" aria-pressed="false" data-cible="panneau-1">Quels éléments sont mesurés</button>
+              <button type="button" class="onglet" aria-pressed="false" data-cible="panneau-2">Comment interpréter les résultats</button>
+              <button type="button" class="onglet" aria-pressed="false" data-cible="panneau-3">Quels apports prévoir</button>
+            </div>
+            <a class="lien" href="pages/analyses.html">Lire les analyses ↗</a>
+          </div>
+
+          <div>
+            <div class="panneau actif" id="panneau-0">
+              <h3 class="rouge">Pourquoi analyser ?</h3>
+              <div class="duo">
+                <div>
+                  <h4>Connaître les propriétés du sol.</h4>
+                  <p>Les analyses mesurent les éléments nutritifs disponibles et certaines propriétés physiques du sol (texture, pH).</p>
+                </div>
+                <div>
+                  <h4>Alimenter l'outil de recommandation.</h4>
+                  <p>Les résultats orientent le choix des cultures et les apports à prévoir pour la parcelle.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panneau" id="panneau-1">
+              <h3 class="rouge">Quels éléments sont mesurés ?</h3>
+              <div class="duo">
+                <div>
+                  <h4>Éléments nutritifs.</h4>
+                  <p>Azote, phosphore et potassium.</p>
+                </div>
+                <div>
+                  <h4>Propriétés du sol.</h4>
+                  <p>pH, matière organique et texture.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panneau" id="panneau-2">
+              <h3 class="rouge">Comment interpréter les résultats ?</h3>
+              <div class="duo">
+                <div>
+                  <h4>Comparer aux besoins.</h4>
+                  <p>Chaque valeur est comparée aux besoins de la culture.</p>
+                </div>
+                <div>
+                  <h4>Vérifier les conditions.</h4>
+                  <p>pH, matière organique et texture doivent convenir.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panneau" id="panneau-3">
+              <h3 class="rouge">Quels apports prévoir ?</h3>
+              <div class="duo">
+                <div>
+                  <h4>Par hectare.</h4>
+                  <p>Besoin de la culture moins stock du sol.</p>
+                </div>
+                <div>
+                  <h4>Pour la parcelle.</h4>
+                  <p>Apport par hectare multiplié par la surface.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </article>
+
+      <!-- Carte 4 : Recommandation -->
+      <article class="carte carte-mise-en-avant bande marine deux">
+
+        <div>
+          <p class="oeil">Recommandation de cultures</p>
+          <h2>
+            Un sol adapté<br>
+            Une culture réfléchie.
+          </h2>
+          <p>
+            L'outil de recommandation aide à comparer les exigences d'une culture
+            avec les caractéristiques du terrain. Une décision agronomique fiable
+            tient compte de l'analyse du sol, du climat, de l'eau disponible
+            et des exigences variétales.
+          </p>
+          <a class="lien" href="pages/recommandation.html">Analyser une culture ↗</a>
+        </div>
+
+        <div class="grille-palettes">
+          <div class="palette-reco">
+            <h3>Culture envisagée</h3>
+            <p>Sélectionnez une culture (menu déroulant : blé, maïs, luzerne…).</p>
+          </div>
+          <div class="palette-reco">
+            <h3>Texture dominante</h3>
+            <p>Sélectionnez une texture (menu déroulant : argileuse, sableuse, limoneuse…).</p>
+          </div>
+          <div class="palette-reco">
+            <h3>Analyses du sol</h3>
+            <p>Le système compare automatiquement vos données (N, P, K, pH) aux besoins de la plante.</p>
+          </div>
+          <div class="palette-reco">
+            <h3>Besoins & Apports</h3>
+            <p>Déterminez si la culture peut réussir et calculez les quantités d'éléments à ajouter.</p>
+          </div>
+        </div>
+
+      </article>
+
+    </section>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+
+    <div>
+      <a class="logo" href="index.html" aria-label="CartoDrone, accueil">
+        <img src="images/logo.png" alt="Logo CartoDrone">
+      </a>
+      <p>
+        <strong>VIEGNEKOU Koffi Bogar</strong><br>
+        Brief 3<br>
+        Décembre 2026
+      </p>
+    </div>
+
+    <p class="liens-pied">
+      <a href="pages/a-propos.html">À propos</a>
+      <a href="pages/contact.html">Contact</a>
+      <a href="pages/a-propos.html#ressources">Ressources</a>
+    </p>
+
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="images/reseaux.png" alt="Nos réseaux sociaux">
+    </div>
+
   </footer>
+
 </body>
 </html>
