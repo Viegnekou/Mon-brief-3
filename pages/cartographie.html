@@ -4,25 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cartographie — CartoDrone</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
-
   <script src="../js/script.js" defer></script>
 </head>
-
 <body>
-  <header class="en-tete">
 
-    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
-      <img src="../images/logo.png" alt="Logo CartoDrone">
-    </a>
-    <button type="button" id="bouton-menu" class="bouton-menu"
-            aria-expanded="false" aria-controls="menu-principal">
-      ☰ Menu
-    </button>
-    <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="en_tete">
+
+    <!-- Logo -->
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+
+    <!-- Bouton menu (mobile) -->
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+
+    <!-- Menu principal -->
+    <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
         <li><a href="../pages/analyses.html">Analyses</a></li>
@@ -33,24 +32,27 @@
         <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
+
   </header>
+
   <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
 
     <!-- ===== HERO ===== -->
-    <section class="hero hero-page">
-
+    <section class="hero_page">
       <img src="../images/Drone carto.jpg" alt="Drone de cartographie en vol">
-
-      <div class="hero-texte">
+      <div class="hero_texte">
         <h1>La cartographie<br>par drone</h1>
         <p class="accroche">Lire les Données<br>Comprendre le Territoire</p>
         <p>Une vue d'ensemble pour mesurer, localiser et mieux comprendre la variabilité du terrain.</p>
-        <a class="bouton-principal" href="#mission">Explorer une mission CartoDrone</a>
-        <a class="bouton-principal bleu" href="#galerie">Voir sur le terrain ↗</a>
+    <div class="hero_boutons">
+  <a class="bouton-principal" href="#mission">Explorez une mission CartoDrone</a>
+  <a class="bouton-principal bleu" href="#galerie">Voir nos missions effectuées ↗</a>
+</div>
       </div>
     </section>
-    <!-- ===== MISSION ===== -->
+
+    <!-- ===== MISSION (accordéon) ===== -->
     <section class="bande claire deux centre" id="mission">
       <div>
         <h2>Comment se déroule<br>une mission CartoDrone ?</h2>
@@ -79,56 +81,61 @@
           <p>Utiliser les analyses dans l'outil de recommandation.</p>
         </details>
       </div>
-
     </section>
 
     <!-- ===== GALERIE ===== -->
-    <section class="bande sombre galerie-bloc" id="galerie">
+    <section class="bande sombre galerie_bloc" id="galerie">
 
-      <p class="oeil">Missions effectuées</p>
+      <p class="mini_titre">Missions effectuées</p>
 
       <div class="deux">
         <h2>Nos Missions<br>Notre Galerie De<br>Cartographie</h2>
         <p>Explorez la galerie des différentes missions de cartographie effectuées. Découvrez les orthomosaïques et les analyses de terrain réalisées par nos soins.</p>
       </div>
 
-      <div class="galerie">
+   <div class="galerie">
+
+  <!-- Image 1 -->
   <figure class="palette">
-    <img src="../images/galerie-1.jpg" alt="Photo de mission 1">
+    <img src="../images/carto-1.jpg" alt="Mission de cartographie 1">
   </figure>
+
+  <!-- Image 2 -->
   <figure class="palette">
-    <img src="../images/galerie-2.jpg" alt="Photo de mission 2">
+    <img src="../images/carto-2.jpg" alt="Mission de cartographie 2">
   </figure>
+
+  <!-- Vidéo 1 -->
   <figure class="palette">
-    <img src="../images/galerie-3.jpg" alt="Photo de mission 3">
+    <video controls src="../videos/carto-1.mp4"></video>
   </figure>
+
+  <!-- Image 3 -->
   <figure class="palette">
-    <img src="../images/galerie-4.jpg" alt="Photo de mission 4">
+    <img src="../images/carto-3.jpg" alt="Mission de cartographie 3">
   </figure>
+
+  <!-- Image 4 -->
   <figure class="palette">
-    <img src="../images/galerie-5.jpg" alt="Photo de mission 5">
+    <img src="../images/carto-4.jpg" alt="Mission de cartographie 4">
   </figure>
+
+  <!-- Vidéo 2 -->
   <figure class="palette">
-    <img src="../images/galerie-6.jpg" alt="Photo de mission 6">
+    <video controls src="../videos/carto-2.mp4"></video>
   </figure>
+
 </div>
 
     </section>
-
   </main>
 
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
 
     <div>
-      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
-        <img src="../images/logo.png" alt="Logo CartoDrone">
-      </a>
-      <p>
-        <strong>VIEGNEKOU Koffi Bogar</strong><br>
-        Brief 3<br>
-        Décembre 2026
-      </p>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+      <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
     </div>
 
     <p class="liens-pied">
@@ -139,7 +146,7 @@
 
     <div>
       <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
-      <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+      <img class="reseaux-image" src="../images/reseau.png" alt="Nos réseaux sociaux">
     </div>
 
   </footer>

@@ -1,43 +1,220 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Réaliser une fosse pédologique et lire les horizons du sol : méthode, observations et photos de terrain.">
   <title>Fosse pédologique — CartoDrone</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+
   <script src="../js/script.js" defer></script>
 </head>
+
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="en_tete">
+
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
+      <img src="../images/logo.png" alt="Logo CartoDrone">
+    </a>
+
+    <button type="button" id="bouton-menu" class="bouton-menu"
+            aria-expanded="false" aria-controls="menu-principal">
+      ☰ Menu
+    </button>
+
+    <nav id="menu-principal" class="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html" aria-current="page">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../pages/analyses.html">Analyses</a></li>
+        <li><a href="../pages/fosse.html" aria-current="page">Fosse</a></li>
+        <li><a href="../pages/cartographie.html">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco">Recommandation</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
+
   </header>
 
+  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-    <h1>La fosse pédologique</h1>
 
-    <!-- TODO :
-      Expliquez comment réaliser une fosse pédologique et décrivez les horizons
-      observés (profondeur, couleur, texture, structure, racines), avec vos photos,
-      votre capsule vidéo et au moins un lien vers une ressource web fiable.
-      Le détail complet va dans docs/rapport-fosse.md.
-    -->
+    <!-- ===== TITRE FOSSE ===== -->
+    <section class="bande rose deux fosse-titre">
+
+      <div>
+        <p class="oeil">La fosse pédologique</p>
+        <h1>Réalisation de la fosse pédologique</h1>
+      </div>
+
+      <div>
+        <p>Observer les couches du sol, comprendre leur organisation et prélever des échantillons représentatifs.</p>
+        <a class="lien" href="#horizons">Explorer les horizons vus sur le terrain ↗</a>
+      </div>
+
+    </section>
+
+    <!-- ===== GALERIE ===== -->
+    <section class="bande sombre galerie-bloc" id="galerie">
+
+      <p class="oeil">Réalisation de la fosse pédologique</p>
+
+      <div class="deux">
+        <h2>Nos Réalisations<br>Notre Galerie De<br>La Fosse Pédologique</h2>
+        <p>Découvrez les étapes de notre sortie sur le terrain, du nettoyage de la zone au creusement de la fosse. Nous avons enlevé les herbes puis creusé une fosse de 1 m à 1,20 m de profondeur pour réaliser les prélèvements nécessaires à l'analyse du sol.</p>
+      </div>
+
+      <div class="galerie">
+
+        <!-- 4 photos -->
+        <figure class="palette">
+          <img src="../images/fosse-photo-1.jpg" alt="Fosse pédologique — photo 1">
+        </figure>
+        <figure class="palette">
+          <img src="../images/fosse-photo-2.jpg" alt="Fosse pédologique — photo 2">
+        </figure>
+        <figure class="palette">
+          <img src="../images/fosse-photo-3.jpg" alt="Fosse pédologique — photo 3">
+        </figure>
+        <figure class="palette">
+          <img src="../images/fosse-photo-4.jpg" alt="Fosse pédologique — photo 4">
+        </figure>
+
+        <!-- 2 vidéos -->
+        <figure class="palette">
+          <video src="../videos/fosse-video-1.mp4" controls></video>
+        </figure>
+        <figure class="palette">
+          <video src="../videos/fosse-video-2.mp4" controls></video>
+        </figure>
+
+      </div>
+
+    </section>
+
+    <!-- ===== HORIZONS ===== -->
+    <section class="bande rose deux centre" id="horizons">
+
+      <h2>Les horizons du sol : une superposition variable</h2>
+
+      <div class="accordeon">
+        <details>
+          <summary><span>01</span> Horizons organique</summary>
+          <p>Débris végétaux en surface.</p>
+        </details>
+        <details>
+          <summary><span>02</span> Horizons humifère</summary>
+          <p>Mélange de matière organique et minérale, riche en racines.</p>
+        </details>
+        <details>
+          <summary><span>03</span> Horizons lessivé</summary>
+          <p>Appauvri par l'eau qui entraîne argiles et éléments.</p>
+        </details>
+        <details>
+          <summary><span>04</span> Horizons d'accumulation</summary>
+          <p>Reçoit les éléments venus du dessus.</p>
+        </details>
+        <details>
+          <summary><span>05</span> Matériau parental</summary>
+          <p>Roche ou dépôt à partir duquel le sol se forme.</p>
+        </details>
+      </div>
+
+    </section>
+
+    <!-- ===== FICHE DÉTAILLÉE ===== -->
+    <details class="complement">
+
+      <summary>Fiche détaillée de la fosse</summary>
+
+      <h2>Qu'est-ce qu'une fosse pédologique ?</h2>
+      <p>Une tranchée pour observer les horizons (couleur, texture, structure, racines) et prélever des échantillons.</p>
+
+      <h2>Réalisation</h2>
+      <p>Dimensions 1,20 × 0,80 × 1,20 m ; volume 1,152 m³ ; sécurité : balisage, adulte, évacuation de la terre.</p>
+
+      <h2>Description des horizons</h2>
+
+      <div class="defilement">
+        <table>
+          <caption>Profil observé le JJ/MM/AAAA</caption>
+          <thead>
+            <tr>
+              <th scope="col">Horizon</th>
+              <th scope="col">Profondeur (cm)</th>
+              <th scope="col">Couleur</th>
+              <th scope="col">Texture</th>
+              <th scope="col">Racines</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">A</th>
+              <td>0–25</td>
+              <td>Brun foncé</td>
+              <td>Limoneuse</td>
+              <td>Nombreuses</td>
+            </tr>
+            <tr>
+              <th scope="row">B</th>
+              <td>25–70</td>
+              <td>Brun-rouge</td>
+              <td>Argilo-limoneuse</td>
+              <td>Rares</td>
+            </tr>
+            <tr>
+              <th scope="row">C</th>
+              <td>70–120</td>
+              <td>Beige</td>
+              <td>Sableuse</td>
+              <td>Absentes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Ressource</h2>
+      <p><a href="https://www.fao.org/soils-portal/fr/" target="_blank" rel="noopener">Portail des sols de la FAO</a></p>
+
+      <section class="bande">
+        <h2>Capsule vidéo</h2>
+        <div class="palette">Vidéo à venir</div>
+      </section>
+
+    </details>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied_de_page">
+
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil">
+        <img src="../images/logo.png" alt="Logo CartoDrone">
+      </a>
+      <p>
+        <strong>VIEGNEKOU Koffi Bogar</strong><br>
+        Brief 3<br>
+        Décembre 2026
+      </p>
+    </div>
+
+    <p class="liens_pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux_image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+    </div>
+
   </footer>
+
 </body>
 </html>

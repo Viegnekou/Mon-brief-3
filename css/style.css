@@ -1,3 +1,4 @@
+
 /* =========================================================
    CartoDrone — feuille de style (À ÉCRIRE)
    Une seule feuille pour toutes les pages.
@@ -16,7 +17,6 @@
    - les classes ajoutées par le JavaScript (.ouvert, .actif…)
      sont listées ici, en commentaire, pour s'y retrouver.
    ========================================================= */
-
 /* ===== VARIABLES : charte graphique ===== */
 :root {
   --couleur-principale: #000000;    
@@ -45,200 +45,277 @@
   --taille-texte: 1rem;
   --taille-petit: 0.875rem;
 }
-
-/* ===== BASE ===== */
+/* =========================================================
+   BASE
+   ========================================================= */
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
-  font-family: "Barlow", sans-serif;
+  font-family: "Barlow", Arial, sans-serif;
   font-size: 16px;
   color: #1b1b1b;
   background: #ffffff;
+  line-height: 1.6;
 }
-h1, h2, h3, h4 {
-  font-family: "Barlow", sans-serif;
-  font-weight: 500;
-  line-height: 1.2;
-  margin: 0 0 16px;
-}
+
 h1 {
   font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 16px;
 }
+
 h2 {
   font-size: 36px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 16px;
 }
+
 h3 {
   font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 16px;
 }
+
 h4 {
   font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 16px;
 }
+
+p {
+  margin: 0 0 16px;
+}
+
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
+
 a {
   color: inherit;
 }
-:focus-visible {
-  outline: 2px solid #d90000;
-  outline-offset: 2px;
+
+ul {
+  padding-left: 20px;
 }
-.en-tete {
+
+/* =========================================================
+   TITRE CACHÉ (accessibilité)
+   ========================================================= */
+.titre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* =========================================================
+   EN-TÊTE
+   ========================================================= */
+.en_tete {
   background: #000000;
   color: #ffffff;
   padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
 }
+
 .logo {
   display: inline-block;
   text-decoration: none;
+  color: #ffffff;
 }
+
 .logo img {
-  height: 52px;
+  height: 40px;
   width: auto;
-  display: block;
 }
-.menu-principal ul {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 0;
-  margin: 16px 0 0;
-}
-.menu-principal a {
-  display: block;
-  padding: 6px 12px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-}
-.menu-principal .lien-reco {
-  background: #d90000;
-}
-.menu-principal a:hover {
-  text-decoration: underline;
-}
-/* ===== 6. BOUTON MENU (mobile) ===== */
+
 .bouton-menu {
   display: none;
   background: #000000;
   color: #ffffff;
   border: 1px solid #ffffff;
-  padding: 6px 12px;
-  font-size: 14px;
+  font-size: 16px;
+  padding: 8px 12px;
   cursor: pointer;
 }
-.js .bouton-menu {
+
+.menu_principal ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+}
+
+.menu_principal a {
   display: block;
+  padding: 6px 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
 }
-.js .menu-principal {
-  display: none;
+
+.menu_principal .lien-reco {
+  background: #d90000;
 }
-.js .menu-principal.ouvert {
-  display: block;
+
+.menu_principal a:hover {
+  text-decoration: underline;
 }
-.js .menu-principal.ouvert ul {
-  flex-direction: column;
-}
-/* ===== CONTENU ===== */
+
+/* =========================================================
+   CONTENU GÉNÉRAL
+   ========================================================= */
 .bande {
-  padding: 64px 20px;
+  padding: 64px 40px;
 }
+
+.carte {
+  width: 100%;
+}
+
 .claire {
   background: #ffffff;
 }
-.gr / .grise {
+
+.grège {
   background: #f5f5f5;
 }
-.bande {
-  padding: 64px 20px;
-}
-.claire {
-  background: #ffffff;
-}
+
 .rose {
   background: #ffe3e5;
 }
+
 .sombre {
   background: #000000;
   color: #ffffff;
 }
+
 .nuit {
   background: #0c0d11;
   color: #ffffff;
 }
+
 .marine {
   background: #062a6f;
   color: #ffffff;
 }
-.deux,.duo,.trois,.categories,.grille-palettes,.contact {
+
+/* =========================================================
+   GRILLES DES CARTES (selon la maquette)
+   ========================================================= */
+.categories {
   display: grid;
+  gap: 0;
+}
+
+/* Carte 1 : Cartographie → 2 colonnes */
+.texte_droit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Carte 2 : Fosse → 3 colonnes */
+.texte_fosse {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Carte 4 : Recommandation → 2 colonnes */
+.carte-mise-en-avant {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Sous-grille des 4 palettes recommandation */
+.grille-palettes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Duo (dans les onglets) */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 32px;
 }
-.centre {
-  align-items: center;
-}
-.oeil {
+
+/* =========================================================
+   TYPOGRAPHIE DES CARTES
+   ========================================================= */
+.mini_titre {
   font-size: 14px;
   font-weight: 500;
   text-transform: uppercase;
   color: #062a6f;
   margin: 0 0 24px;
 }
-.sombre .oeil,
-.nuit .oeil,
-.marine .oeil {
+
+.nuit .mini_titre,
+.marine .mini_titre,
+.sombre .mini_titre {
   color: #b9c2d6;
 }
+
 h2 em,
-.titre-xl em,
 .rouge {
   font-style: normal;
   color: #d90000;
 }
-.titre-xl {
-  font-size: 48px;
-  font-weight: 500;
-  line-height: 1.12;
-  margin: 0 0 16px;
-}
-.chapo {
+
+.texte_haut_droit {
   font-size: 20px;
   font-weight: 500;
   line-height: 1.45;
 }
+
+.texte_bas_droit_gris,
 .gris {
   color: #666666;
   max-width: 576px;
 }
-.accroche {
-  font-size: 36px;
-  line-height: 1.15;
-  margin: 0 0 16px;
-}
+
 .lien {
   display: inline-block;
   margin-top: 24px;
   font-size: 14px;
   font-weight: 500;
+  text-underline-offset: 5px;
 }
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
+
+/* =========================================================
+   HERO / CARROUSEL
+   ========================================================= */
 .hero {
   position: relative;
-  height: 450px;
+  width: 100%;
+  height: 85vh; /* prend 85% de la hauteur de l'écran */
+  min-height: 500px;
   overflow: hidden;
   background: #000000;
   color: #ffffff;
 }
+
 .hero > img {
   position: absolute;
   top: 0;
@@ -247,25 +324,36 @@ h2 em,
   height: 100%;
   object-fit: cover;
 }
+
 .diapo {
   opacity: 0;
   transition: opacity 0.7s;
 }
+
 .diapo.actif {
   opacity: 1;
 }
+
 .fleches {
   position: absolute;
-  right: 20px;
-  bottom: 20px;
+  right: 40px;
+  bottom: 40px;
   display: flex;
-  gap: 16px;
+  gap: 12px;
 }
+
 .fleches button {
   border: 1px solid #ffffff;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
   font-size: 20px;
+  padding: 8px 14px;
+  cursor: pointer;
 }
-.bouton-principal {
+/* =========================================================
+   BOUTON
+   ========================================================= */
+.bouton-explorer_catographie {
   display: inline-block;
   background: #d90000;
   color: #ffffff;
@@ -275,14 +363,28 @@ h2 em,
   text-decoration: none;
   margin-top: 12px;
 }
-.bouton-principal:hover {
+.bouton-explorer_catographie:hover {
   background: #000000;
 }
-.bleu {
-  background: #062a6f;
+/* =========================================================
+   COLONNES FOSSE
+   ========================================================= */
+.colonne_fosse {
+  border-left: 1px solid #444444;
+  padding-left: 20px;
 }
-.onglets {
+/* =========================================================
+   ONGLETS
+   ========================================================= */
+.panneau {
+  display: none;
+}
+.panneau.actif {
+  display: block;
+}
+ .onglets {
   display: grid;
+  grid-template-columns: 256px 1fr;
   gap: 32px;
   margin-top: 40px;
 }
@@ -295,182 +397,230 @@ h2 em,
   text-align: left;
   font-size: 14px;
   padding: 6px 12px;
+  border: none;
   border-left: 2px solid #dee2e6;
   cursor: pointer;
 }
 .onglet.actif {
   background: #ffffff;
-  border-left-color: #d90000;
+  border-left: 2px solid #d90000;
   color: #d90000;
 }
-.panneau {
+.onglet:hover {
+  color: #d90000;
+}
+.js .panneau {
   display: none;
 }
-.panneau.actif {
+.js .panneau.actif {
   display: block;
 }
-.rouge {
-  color: #d90000;
-}
+/* =========================================================
+   PALETTES RECOMMANDATION
+   ========================================================= */
 .palette-reco {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid #ffffff;
+  background: #1a3a7a;
   padding: 20px;
   font-size: 14px;
+  color: #ffffff;
 }
-.palette-reco:hover {
-  background: rgba(255, 255, 255, 0.14);
-}
-.galerie {
+/* =========================================================
+   PIED DE PAGE
+   ========================================================= */
+.pied {
+  background: #000000;
+  color: #ffffff;
+  padding: 48px 40px;
   display: grid;
-  gap: 16px;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+  font-size: 14px;
+  align-items: start;
 }
-.palette {
-  display: grid;
-  place-items: center;
-  height: 200px;
+.pied a {
+  text-decoration: none;
+}
+.pied .logo img {
+  height: 64px;
+  width: auto;
+}
+.liens-pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
   margin: 0;
-  background: #d9d9d9;
-  color: #333333;
+  justify-content: center;
 }
-.galerie .palette:hover {
-  background: #cccccc;
+.pied .reseaux-image {
+  height: 48px;
+  width: auto;
+  margin-top: 12px;
 }
-/* ===== 14. ACCORDÉONS ===== */
+.nom{
+  display: flex;
+  text-align: left;
+}
+/* =========================================================
+   CLASSES JS
+   ========================================================= */
+.erreur {
+  color: #d90000;
+  font-weight: 700;
+}
+.succes {
+  color: #146c2e;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PAGE CARTOGRAPHIE
+   ========================================================= */
+
+/* --- HERO --- */
+.hero_page {
+  position: relative;
+  height: 550px;
+  overflow: hidden;
+  background: #000000;
+  display: flex;
+  align-items: center;
+}
+
+.hero_page > img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero_texte {
+  position: relative;
+  z-index: 1;
+  padding: 48px 40px;
+  max-width: 600px;
+  color: #ffffff;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+.hero_texte h1 {
+  color: #ffffff;
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.hero_texte .accroche {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 0 0 16px;
+  color: #ffffff;
+}
+
+.hero_texte p {
+  color: #ffffff;
+  margin: 0 0 16px;
+}
+
+.hero_texte .bouton-principal {
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+/* --- MISSION : 2 colonnes + accordéon --- */
+#mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
 .accordeon details {
-  border-top: 1px solid #999999;
+  border-top: 1px solid #cccccc;
   padding: 16px 0;
 }
 
 .accordeon details:last-child {
-  border-bottom: 1px solid #999999;
+  border-bottom: 1px solid #cccccc;
 }
 
 .accordeon summary {
   cursor: pointer;
   font-weight: 500;
-}
-
-.accordeon summary span {
-  color: #d90000;
-  margin-right: 16px;
-}
-.defilement {
-  overflow-x: auto;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background: #ffffff;
-  color: #1b1b1b;
-}
-th, td {
-  border: 1px solid #dee2e6;
-  padding: 8px;
-  text-align: left;
-}
-th {
-  background: #ffe3e5;
-}
-caption {
-  font-style: italic;
-  text-align: left;
-}
-/* ===== 15. FORMULAIRES ===== */
-.cadre {
-  background: #ffffff;
-  border: 1px solid #dee2e6;
-  padding: 32px 24px;
-}
-
-.champ {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 16px;
-}
-
-label {
-  font-weight: 500;
-  margin-bottom: 4px;
-}
-
-input,
-select,
-textarea {
-  font: inherit;
-  padding: 10px;
-  border: 1px solid #999999;
-  background: #ffffff;
-  width: 100%;
-}
-
-button {
-  font: inherit;
-  background: #000000;
-  color: #ffffff;
-  border: none;
-  padding: 12px 24px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #d90000;
-}
-
-.cadre button[type="submit"] {
-  background: #d90000;
-}
-
-.cadre button[type="submit"]:hover {
-  background: #000000;
-}
-
-/* ===== PAGE CARTOGRAPHIE ===== */
-
-/* Le grand hero avec texte par-dessus l'image */
-.hero-page {
-  height: 550px;
-  display: grid;
-  align-items: center;
-}
-
-.hero-texte {
-  position: relative;
-  padding: 48px 20px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #ffffff;
-}
-
-.hero-texte h1 {
-  color: #ffffff;
-  margin-bottom: 16px;
-}
-
-.hero-texte p {
-  margin: 0 0 16px;
-}
-
-.hero-texte .bouton-principal {
-  margin-right: 8px;
-}
-
-/* Les accordéons au survol */
-.accordeon summary:hover {
-  color: #d90000;
-}
-
-/* Enlever le triangle devant les accordéons */
-.accordeon summary {
   list-style: none;
+  display: flex;
+  align-items: center;
 }
 
 .accordeon summary::-webkit-details-marker {
   display: none;
 }
 
+.accordeon summary span {
+  color: #d90000;
+  margin-right: 16px;
+  font-size: 14px;
+}
 
+.accordeon summary::after {
+  content: "+";
+  margin-left: auto;
+  font-size: 20px;
+}
+
+.accordeon details[open] summary::after {
+  content: "−";
+}
+
+.accordeon details p {
+  margin: 12px 0 0 36px;
+  color: #666666;
+}
+
+/* --- GALERIE : 2 colonnes texte + grille 2×3 --- */
+.galerie_bloc {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.galerie_bloc .mini_titre {
+  color: #b9c2d6;
+  margin-bottom: 24px;
+}
+
+.galerie_bloc .deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.galerie .palette {
+  height: 260px;
+  margin: 0;
+  background: #000000;
+  overflow: hidden;
+}
+
+.galerie .palette img,
+.galerie .palette video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* --- COMPLÉMENT (données) --- */
 .complement {
-  padding: 24px 0;
+  padding: 24px 40px;
   border-top: 1px solid #dee2e6;
 }
 
@@ -488,97 +638,93 @@ button:hover {
   max-width: 800px;
 }
 
-/* Images dans la galerie */
-.palette img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ===== FORMULAIRES ===== */
-
-
-/* ===== PIED DE PAGE ===== */
-
-.pied {
-  background: #000000;
-  color: #ffffff;
-  padding: 48px 20px;
-  display: grid;
-  gap: 32px;
-  font-size: 14px;
-}
-
-.pied a {
-  text-decoration: none;
-}
-
-.pied .logo img {
-  height: 96px;
-  width: auto;
-  display: block;
-  margin: 0 auto;
-}
-
-.liens-pied {
+/* ===== BOUTONS DU HERO CARTOGRAPHIE ===== */
+/* ===== BOUTONS HERO CARTOGRAPHIE ===== */
+.hero_texte .hero_boutons {
   display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-  margin: 0;
-}
-
-.reseaux-image {
-  height: 48px;
-  width: auto;
-  display: block;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
   margin-top: 16px;
 }
 
-
-
-
-/* ===== RESPONSIVE ===== */
-@media (min-width: 640px) {
-  .deux,
-  .duo,
-  .grille-palettes,
-  .galerie {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .pied {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
+.hero_boutons .bouton-principal {
+  background: #d90000;
+  color: #ffffff;
+  padding: 12px 32px;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
 }
 
-@media (min-width: 960px) {
-  .en-tete {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
+.hero_boutons .bouton-principal.bleu {
+  background: #062a6f;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
-  .bouton-menu {
-    display: none;
-  }
 
-  .menu-principal {
+/* =========================================================
+   RESPONSIVE (mobile)
+   ========================================================= */
+@media (max-width: 959px) {
+  .deux,
+  .trois,
+  .carte-mise-en-avant,
+  .onglets {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .grille-palettes,
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .pied {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .bande {
+    padding: 48px 20px;
+  }
+}
+@media (max-width: 639px) {
+  .js .bouton-menu {
     display: block;
   }
-
-  .menu-principal ul {
-    margin: 0;
+  .js .menu_principal {
+    display: none;
+    width: 100%;
+  }
+  .js .menu_principal.ouvert {
+    display: block;
+  }
+  .js .menu_principal.ouvert ul {
+    flex-direction: column;
+    margin-top: 12px;
+  }
+}
+@media (max-width: 959px) {
+  #mission,
+  .galerie_bloc .deux {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 
-  .onglets {
-    grid-template-columns: 200px 1fr;
+  .galerie {
+    grid-template-columns: 1fr;
   }
 
-  .trois {
-    grid-template-columns: 2fr 1.3fr 1.1fr;
+  .hero_page {
+    height: 420px;
   }
 
-  .contact {
-    grid-template-columns: 2fr 3fr;
+  .hero_texte h1 {
+    font-size: 36px;
+  }
+
+  .hero_texte .accroche {
+    font-size: 22px;
   }
 }
