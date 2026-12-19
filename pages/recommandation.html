@@ -1,45 +1,99 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Choisissez une culture : l'outil indique si elle peut réussir sur ce sol et quelles quantités d'éléments ajouter.">
   <title>Recommandation — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/donnees.js" defer></script>
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="en_tete">
+
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+
+    <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html" aria-current="page">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../pages/analyses.html">Analyses</a></li>
+        <li><a href="../pages/fosse.html">Fosse</a></li>
+        <li><a href="../pages/cartographie.html">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco" aria-current="page">Recommandation</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
+
   </header>
 
+  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-    <h1>Outil de recommandation de cultures</h1>
 
-    <!-- TODO :
-      L'utilisateur choisit une culture. La page lui indique :
-      - si la culture peut réussir ou non dans les conditions actuelles du sol ;
-      - les quantités de chaque élément à ajouter (par hectare et pour la parcelle).
-      Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
-      la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
-    -->
+    <!-- ===== BLOC PRINCIPAL : 2 COLONNES ===== -->
+    <section class="bande claire deux">
+
+      <!-- Colonne gauche : texte -->
+      <div>
+        <h1 class="mini_titre">Outil de recommandation</h1>
+        <p class="lome">Un sol adapté.<br>Une culture réfléchie</p>
+        <p>Choisissez une culture et la texture dominante : l'outil les compare aux analyses du sol et calcule les apports.</p>
+      </div>
+
+      <!-- Colonne droite : formulaire -->
+      <form id="formulaire-recommandation" class="cadre large">
+
+        <div class="champ">
+          <label for="choix-culture">Culture envisagée</label>
+          <select id="choix-culture" name="culture" required>
+            <option value="">— Choisir une culture —</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="choix-texture">Texture dominante du sol</label>
+          <select id="choix-texture" name="texture">
+            <option value="sableuse">Sableuse</option>
+            <option value="sablo-limoneuse">Sablo-limoneuse</option>
+            <option value="limoneuse">Limoneuse</option>
+            <option value="limono-argileuse">Limono-argileuse</option>
+            <option value="argileuse">Argileuse</option>
+          </select>
+        </div>
+
+        <button type="submit">Examiner la culture</button>
+
+      </form>
+
+    </section>
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+      <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
+    </div>
+
+    <p class="liens-pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+    </div>
+
   </footer>
+
 </body>
 </html>

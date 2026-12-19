@@ -191,7 +191,7 @@ ul {
   background: #ffffff;
 }
 
-.grège {
+.grise {
   background: #f5f5f5;
 }
 
@@ -479,10 +479,11 @@ h2 em,
 
 /* --- HERO --- */
 .hero_page {
+  background-color: #ffffff;
   position: relative;
   height: 550px;
   overflow: hidden;
-  background: #000000;
+  background: #ffffff;
   display: flex;
   align-items: center;
 }
@@ -531,6 +532,7 @@ h2 em,
 
 /* --- MISSION : 2 colonnes + accordéon --- */
 #mission {
+  background: #f5f5f5;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
@@ -538,7 +540,7 @@ h2 em,
 }
 
 .accordeon details {
-  border-top: 1px solid #cccccc;
+  border-top: 1px solid #000000;
   padding: 16px 0;
 }
 
@@ -580,24 +582,6 @@ h2 em,
 }
 
 /* --- GALERIE : 2 colonnes texte + grille 2×3 --- */
-.galerie_bloc {
-  padding-top: 48px;
-  padding-bottom: 48px;
-}
-
-.galerie_bloc .mini_titre {
-  color: #b9c2d6;
-  margin-bottom: 24px;
-}
-
-.galerie_bloc .deux {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: start;
-  margin-bottom: 48px;
-}
-
 .galerie {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -605,7 +589,8 @@ h2 em,
 }
 
 .galerie .palette {
-  height: 260px;
+  width: 100%;
+  aspect-ratio: 1 / 1;      /* cadre carré */
   margin: 0;
   background: #000000;
   overflow: hidden;
@@ -615,30 +600,10 @@ h2 em,
 .galerie .palette video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover;        /* remplit le carré (coupe un peu les bords) */
   display: block;
 }
-/* --- COMPLÉMENT (données) --- */
-.complement {
-  padding: 24px 40px;
-  border-top: 1px solid #dee2e6;
-}
 
-.complement summary {
-  cursor: pointer;
-  font-weight: 500;
-  font-size: 18px;
-}
-
-.complement h2 {
-  margin-top: 32px;
-}
-
-.complement p {
-  max-width: 800px;
-}
-
-/* ===== BOUTONS DU HERO CARTOGRAPHIE ===== */
 /* ===== BOUTONS HERO CARTOGRAPHIE ===== */
 .hero_texte .hero_boutons {
   display: flex;
@@ -664,6 +629,210 @@ h2 em,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* =========================================================
+   PAGE FOSSE
+   ========================================================= */
+
+/* Titre en haut : 2 colonnes */
+.fosse_titre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Accordéon des horizons : 2 colonnes */
+#horizons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Grille de la galerie : 2 colonnes */
+.galerie {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.galerie .palette {
+  height: 280px;
+  margin: 0;
+  background: #000000;
+  overflow: hidden;
+}
+
+.galerie .palette img,
+.galerie .palette video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* =========================================================
+   PAGE CONTACT
+   ========================================================= */
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Le grand titre "Parlez Au Équipe..." */
+.contact .titre {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 16px;
+}
+
+/* Le formulaire */
+.cadre {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  padding: 32px 24px;
+}
+
+.cadre h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+label {
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #999999;
+  background: #ffffff;
+  width: 100%;
+}
+
+/* Les deux champs côte à côte (nom + email) */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Bouton du formulaire */
+.cadre button[type="submit"] {
+  background: #d90000;
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  cursor: pointer;
+}
+
+.cadre button[type="submit"]:hover {
+  background: #000000;
+}
+
+/* Message de retour */
+.erreur {
+  color: #d90000;
+  font-weight: 700;
+}
+
+.succes {
+  color: #146c2e;
+  font-weight: 700;
+}
+
+/* =========================================================
+   PAGE RECOMMANDATION
+   ========================================================= */
+
+/* Le bloc principal : 2 colonnes */
+.bande.claire.deux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Colonne gauche : titre */
+.bande.claire.deux .titre {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 24px;
+}
+.lome {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 24px;
+  color: #1b1b1b;
+}
+/* Petit texte sous le titre */
+.bande.claire.deux p {
+  max-width: 420px;
+  color: #1b1b1b;
+}
+
+/* Le cadre du formulaire à droite */
+.bande.claire.deux .cadre {
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  padding: 32px;
+}
+
+/* Espacement entre les champs */
+.bande.claire.deux .champ {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+/* Labels */
+.bande.claire.deux label {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+/* Champs (select, input) */
+.bande.claire.deux select,
+.bande.claire.deux input {
+  font: inherit;
+  padding: 12px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+/* Le bouton rouge qui prend toute la largeur */
+.bande.claire.deux .cadre button {
+  width: 100%;
+  background: #d90000;
+  color: #ffffff;
+  border: none;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bande.claire.deux .cadre button:hover {
+  background: #000000;
+}
+
 
 
 /* =========================================================
@@ -726,5 +895,34 @@ h2 em,
 
   .hero_texte .accroche {
     font-size: 22px;
+  }
+   .fosse_titre,
+  #horizons {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .galerie {
+    grid-template-columns: 1fr;
+  }
+   .contact {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .duo {
+    grid-template-columns: 1fr;
+  }
+
+  .contact .titre {
+    font-size: 36px;
+  }
+   .bande.claire.deux {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .bande.claire.deux .titre {
+    font-size: 36px;
   }
 }

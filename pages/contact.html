@@ -1,43 +1,85 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Contactez l'auteur du projet CartoDrone pour une question ou une demande de conseil.">
   <title>Contact — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en_tete">
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+    <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a href="../pages/analyses.html">Analyses</a></li>
+        <li><a href="../pages/fosse.html">Fosse</a></li>
+        <li><a href="../pages/cartographie.html">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco">Recommandation</a></li>
+        <li><a href="../pages/contact.html" aria-current="page">Contact</a></li>
       </ul>
     </nav>
   </header>
-
   <main>
-    <h1>Contact</h1>
-
-    <!-- TODO :
-      Formulaire de contact amélioré : en plus du nom, de l'e-mail et du message,
-      ajoutez des champs utiles aux visiteurs (profil, objet de la demande,
-      culture concernée…). Chaque champ a son <label>. La validation et les
-      messages sont gérés en JavaScript (section FORMULAIRE DE CONTACT de js/script.js).
-    -->
+    <section class="bande contact">
+      <div>
+        <h1 class="mini_titre">Contactez-nous</h1>
+        <p class="titre">Parlez Au<br><em>Équipe Des<br>CartoDrone</em></p>
+        <p>Une question sur la cartographie, la fosse, les analyses ou l'outil de recommandation ? Écrivez-nous.</p>
+        <a class="lien" href="fosse.html">Explorez les horizons vus sur terrain ↗</a>
+      </div>
+      <form id="formulaire-contact" class="cadre" novalidate>
+        <h2>Comment Pouvons-Nous Vous Aider ?</h2>
+        <p>Les champs marqués d'un astérisque sont obligatoires.</p>
+        <div class="champ">
+          <label for="sujet">Sujet d'enquête *</label>
+          <select id="sujet" name="sujet" required>
+            <option value="">— Choisir —</option>
+            <option>Cartographie</option>
+            <option>Fosse pédologique</option>
+            <option>Analyses du sol</option>
+            <option>Recommandation</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="duo">
+          <div class="champ">
+            <label for="nom">Nom complet *</label>
+            <input id="nom" name="nom" type="text" required minlength="2" autocomplete="name">
+          </div>
+          <div class="champ">
+            <label for="email">Adresse e-mail *</label>
+            <input id="email" name="email" type="email" required autocomplete="email">
+          </div>
+        </div>
+        <div class="champ">
+          <label for="message">Votre message *</label>
+          <textarea id="message" name="message" rows="6" required minlength="10"></textarea>
+        </div>
+        <button type="submit">Soumettre</button>
+        <p id="retour-formulaire" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
-
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <footer class="pied">
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+      <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
+    </div>
+    <p class="liens-pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="../images/reseau.png" alt="Nos réseaux sociaux">
+    </div>
   </footer>
 </body>
 </html>
