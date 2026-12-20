@@ -20,7 +20,26 @@
 
 // ===== MENU =====
 
+// On récupère le bouton ☰ et le menu de navigation.
+const html = document.documentElement;
+html.classList.add("script_actif");
+const boutonMenu = document.querySelector("#bouton-menu");
+const menu = document.querySelector("#menu_principal");
 
+// On vérifie que les deux éléments existent sur la page.
+if (boutonMenu && menu) {
+
+  // Au clic sur le bouton, on ouvre ou ferme le menu.
+  boutonMenu.addEventListener("click", () => {
+
+    // classList.toggle("ouvert") ajoute la classe si elle n'est pas là,
+    // et l'enlève si elle est déjà là. Ça renvoie true/false.
+    const estOuvert = menu.classList.toggle("ouvert");
+
+    // On met à jour l'attribut aria-expanded pour l'accessibilité.
+    boutonMenu.setAttribute("aria-expanded", String(estOuvert));
+  });
+}
 // ===== OUTIL DE RECOMMANDATION (pages/recommandation.html) =====
 
 

@@ -1,57 +1,30 @@
-
-/* =========================================================
-   CartoDrone — feuille de style (À ÉCRIRE)
-   Une seule feuille pour toutes les pages.
-
-   Règle du brief : aucun framework ni bibliothèque CSS
-   (pas de Bootstrap, Tailwind, Bulma…).
-
-   Conseils :
-   - partez de VOTRE maquette : couleurs, polices, espacements ;
-   - déclarez votre charte graphique en variables dans :root
-     (--couleur-principale, --police-titres…) et réutilisez-les ;
-   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
-     vos points de rupture dans la section RESPONSIVE
-     avec @media (min-width: …) ;
-   - respectez « réduire les animations » (prefers-reduced-motion) ;
-   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
-     sont listées ici, en commentaire, pour s'y retrouver.
-   ========================================================= */
-/* ===== VARIABLES : charte graphique ===== */
 :root {
-  --couleur-principale: #000000;    
-  --couleur-secondaire: #ffe3e5;     
-  --couleur-accent: #d90000;          
-  --couleur-marine: #062a6f;       
-  --couleur-bordeaux: #1c0003;      
-  --couleur-texte: #1b1b1b;          
-  --couleur-texte-clair: #f8f9fa;   
-  --couleur-carte: #ffffff;          
-  --couleur-bordure: #dee2e6;         
-
+  --couleur-principale: #000000;
+  --couleur-secondaire: #ffe3e5;
+  --couleur-accent: #d90000;
+  --couleur-marine: #062a6f;
+  --couleur-bordeaux: #1c0003;
+  --couleur-texte: #1b1b1b;
+  --couleur-texte-clair: #f8f9fa;
+  --couleur-carte: #ffffff;
+  --couleur-bordure: #dee2e6;
   --police-titres: "Barlow", Georgia, serif;
   --police-texte: "Barlow", "Segoe UI", system-ui, sans-serif;
-
-  --rayon: 0.25rem;                   
-  --espace: 1rem;                    
-  --ombre: 0 2px 8px rgba(0,0,0,0.08);
-  --largeur-max: 1200px;              
-
+  --rayon: 0.25rem;
+  --espace: 1rem;
+  --ombre: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --largeur-max: 1200px;
   --marge: max(1.25rem, calc((100% - var(--largeur-max)) / 2));
-
   --taille-h1: clamp(2.25rem, 4.6vw, 4rem);
   --taille-h2: clamp(1.875rem, 3.4vw, 3rem);
   --taille-h3: 1.25rem;
   --taille-texte: 1rem;
   --taille-petit: 0.875rem;
 }
-/* =========================================================
-   BASE
-   ========================================================= */
+/* ===== BASE ===== */
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
   font-family: "Barlow", Arial, sans-serif;
@@ -60,54 +33,43 @@ body {
   background: #ffffff;
   line-height: 1.6;
 }
-
 h1 {
   font-size: 48px;
   font-weight: 500;
   line-height: 1.15;
   margin: 0 0 16px;
 }
-
 h2 {
   font-size: 36px;
   font-weight: 500;
   line-height: 1.15;
   margin: 0 0 16px;
 }
-
 h3 {
   font-size: 20px;
   font-weight: 500;
   margin: 0 0 16px;
 }
-
 h4 {
   font-size: 18px;
   font-weight: 500;
   margin: 0 0 16px;
 }
-
 p {
   margin: 0 0 16px;
 }
-
 img {
   max-width: 100%;
   height: auto;
   display: block;
 }
-
 a {
   color: inherit;
 }
-
 ul {
   padding-left: 20px;
 }
-
-/* =========================================================
-   TITRE CACHÉ (accessibilité)
-   ========================================================= */
+/* ===== TITRE CACHÉ ===== */
 .titre {
   position: absolute;
   width: 1px;
@@ -115,10 +77,7 @@ ul {
   overflow: hidden;
   clip-path: inset(50%);
 }
-
-/* =========================================================
-   EN-TÊTE
-   ========================================================= */
+/* ===== EN-TÊTE ===== */
 .en_tete {
   background: #000000;
   color: #ffffff;
@@ -128,18 +87,15 @@ ul {
   align-items: center;
   flex-wrap: wrap;
 }
-
 .logo {
   display: inline-block;
   text-decoration: none;
   color: #ffffff;
 }
-
 .logo img {
   height: 40px;
   width: auto;
 }
-
 .bouton-menu {
   display: none;
   background: #000000;
@@ -149,7 +105,6 @@ ul {
   padding: 8px 12px;
   cursor: pointer;
 }
-
 .menu_principal ul {
   list-style: none;
   display: flex;
@@ -158,7 +113,6 @@ ul {
   padding: 0;
   margin: 0;
 }
-
 .menu_principal a {
   display: block;
   padding: 6px 12px;
@@ -167,102 +121,89 @@ ul {
   font-weight: 500;
   color: #ffffff;
 }
-
 .menu_principal .lien-reco {
   background: #d90000;
 }
-
 .menu_principal a:hover {
   text-decoration: underline;
 }
-
-/* =========================================================
-   CONTENU GÉNÉRAL
-   ========================================================= */
+/* ===== MENU MOBILE (JS actif) ===== */
+.script_actif .bouton-menu {
+  display: block;
+}
+.script_actif .menu_principal {
+  display: none;
+  width: 100%;
+}
+.script_actif .menu_principal.ouvert {
+  display: block;
+}
+.script_actif .menu_principal.ouvert ul {
+  flex-direction: column;
+  margin-top: 12px;
+}
+/* ===== CONTENU GÉNÉRAL ===== */
 .bande {
   padding: 64px 40px;
 }
-
 .carte {
   width: 100%;
 }
-
 .claire {
   background: #ffffff;
 }
-
 .grise {
   background: #f5f5f5;
 }
-
 .rose {
   background: #ffe3e5;
 }
-
 .sombre {
   background: #000000;
   color: #ffffff;
 }
-
 .nuit {
   background: #0c0d11;
   color: #ffffff;
 }
-
 .marine {
   background: #062a6f;
   color: #ffffff;
 }
-
-/* =========================================================
-   GRILLES DES CARTES (selon la maquette)
-   ========================================================= */
+/* ===== GRILLES ===== */
 .categories {
   display: grid;
   gap: 0;
 }
-
-/* Carte 1 : Cartographie → 2 colonnes */
 .texte_droit {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Carte 2 : Fosse → 3 colonnes */
 .texte_fosse {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr;
   gap: 32px;
   align-items: start;
 }
-
-/* Carte 4 : Recommandation → 2 colonnes */
 .carte-mise-en-avant {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Sous-grille des 4 palettes recommandation */
 .grille-palettes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
-
-/* Duo (dans les onglets) */
 .duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 32px;
 }
-
-/* =========================================================
-   TYPOGRAPHIE DES CARTES
-   ========================================================= */
+/* ===== TYPOGRAPHIE ===== */
 .mini_titre {
   font-size: 14px;
   font-weight: 500;
@@ -270,31 +211,26 @@ ul {
   color: #062a6f;
   margin: 0 0 24px;
 }
-
 .nuit .mini_titre,
 .marine .mini_titre,
 .sombre .mini_titre {
   color: #b9c2d6;
 }
-
 h2 em,
 .rouge {
   font-style: normal;
   color: #d90000;
 }
-
 .texte_haut_droit {
   font-size: 20px;
   font-weight: 500;
   line-height: 1.45;
 }
-
 .texte_bas_droit_gris,
 .gris {
   color: #666666;
   max-width: 576px;
 }
-
 .lien {
   display: inline-block;
   margin-top: 24px;
@@ -302,20 +238,16 @@ h2 em,
   font-weight: 500;
   text-underline-offset: 5px;
 }
-
-/* =========================================================
-   HERO / CARROUSEL
-   ========================================================= */
+/* ===== HERO ===== */
 .hero {
   position: relative;
   width: 100%;
-  height: 85vh; /* prend 85% de la hauteur de l'écran */
+  height: 85vh;
   min-height: 500px;
   overflow: hidden;
   background: #000000;
   color: #ffffff;
 }
-
 .hero > img {
   position: absolute;
   top: 0;
@@ -324,16 +256,13 @@ h2 em,
   height: 100%;
   object-fit: cover;
 }
-
 .diapo {
   opacity: 0;
   transition: opacity 0.7s;
 }
-
 .diapo.actif {
   opacity: 1;
 }
-
 .fleches {
   position: absolute;
   right: 40px;
@@ -341,7 +270,6 @@ h2 em,
   display: flex;
   gap: 12px;
 }
-
 .fleches button {
   border: 1px solid #ffffff;
   background: rgba(0, 0, 0, 0.7);
@@ -350,9 +278,7 @@ h2 em,
   padding: 8px 14px;
   cursor: pointer;
 }
-/* =========================================================
-   BOUTON
-   ========================================================= */
+/* ===== BOUTONS ===== */
 .bouton-explorer_catographie {
   display: inline-block;
   background: #d90000;
@@ -366,23 +292,19 @@ h2 em,
 .bouton-explorer_catographie:hover {
   background: #000000;
 }
-/* =========================================================
-   COLONNES FOSSE
-   ========================================================= */
+/* ===== COLONNES FOSSE ===== */
 .colonne_fosse {
   border-left: 1px solid #444444;
   padding-left: 20px;
 }
-/* =========================================================
-   ONGLETS
-   ========================================================= */
+/* ===== ONGLETS ===== */
 .panneau {
   display: none;
 }
 .panneau.actif {
   display: block;
 }
- .onglets {
+.onglets {
   display: grid;
   grid-template-columns: 256px 1fr;
   gap: 32px;
@@ -409,15 +331,13 @@ h2 em,
 .onglet:hover {
   color: #d90000;
 }
-.js .panneau {
+.script_actif .panneau {
   display: none;
 }
-.js .panneau.actif {
+.script_actif .panneau.actif {
   display: block;
 }
-/* =========================================================
-   PALETTES RECOMMANDATION
-   ========================================================= */
+/* ===== PALETTES RECO ===== */
 .palette-reco {
   border: 1px solid #ffffff;
   background: #1a3a7a;
@@ -425,9 +345,7 @@ h2 em,
   font-size: 14px;
   color: #ffffff;
 }
-/* =========================================================
-   PIED DE PAGE
-   ========================================================= */
+/* ===== PIED ===== */
 .pied {
   background: #000000;
   color: #ffffff;
@@ -457,13 +375,11 @@ h2 em,
   width: auto;
   margin-top: 12px;
 }
-.nom{
+.nom {
   display: flex;
   text-align: left;
 }
-/* =========================================================
-   CLASSES JS
-   ========================================================= */
+/* ===== CLASSES JS ===== */
 .erreur {
   color: #d90000;
   font-weight: 700;
@@ -472,22 +388,15 @@ h2 em,
   color: #146c2e;
   font-weight: 700;
 }
-
-/* =========================================================
-   PAGE CARTOGRAPHIE
-   ========================================================= */
-
-/* --- HERO --- */
+/* ===== PAGE CARTOGRAPHIE ===== */
 .hero_page {
   background-color: #ffffff;
   position: relative;
   height: 550px;
   overflow: hidden;
-  background: #ffffff;
   display: flex;
   align-items: center;
 }
-
 .hero_page > img {
   position: absolute;
   top: 0;
@@ -496,7 +405,6 @@ h2 em,
   height: 100%;
   object-fit: cover;
 }
-
 .hero_texte {
   position: relative;
   z-index: 1;
@@ -505,13 +413,11 @@ h2 em,
   color: #ffffff;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
 }
-
 .hero_texte h1 {
   color: #ffffff;
   font-size: 48px;
   margin-bottom: 16px;
 }
-
 .hero_texte .accroche {
   font-size: 28px;
   font-weight: 500;
@@ -519,18 +425,14 @@ h2 em,
   margin: 0 0 16px;
   color: #ffffff;
 }
-
 .hero_texte p {
   color: #ffffff;
   margin: 0 0 16px;
 }
-
 .hero_texte .bouton-principal {
   margin-right: 8px;
   margin-top: 8px;
 }
-
-/* --- MISSION : 2 colonnes + accordéon --- */
 #mission {
   background: #f5f5f5;
   display: grid;
@@ -538,16 +440,13 @@ h2 em,
   gap: 48px;
   align-items: start;
 }
-
 .accordeon details {
   border-top: 1px solid #000000;
   padding: 16px 0;
 }
-
 .accordeon details:last-child {
   border-bottom: 1px solid #cccccc;
 }
-
 .accordeon summary {
   cursor: pointer;
   font-weight: 500;
@@ -555,56 +454,45 @@ h2 em,
   display: flex;
   align-items: center;
 }
-
 .accordeon summary::-webkit-details-marker {
   display: none;
 }
-
 .accordeon summary span {
   color: #d90000;
   margin-right: 16px;
   font-size: 14px;
 }
-
 .accordeon summary::after {
   content: "+";
   margin-left: auto;
   font-size: 20px;
 }
-
 .accordeon details[open] summary::after {
   content: "−";
 }
-
 .accordeon details p {
   margin: 12px 0 0 36px;
   color: #666666;
 }
-
-/* --- GALERIE : 2 colonnes texte + grille 2×3 --- */
 .galerie {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
 }
-
 .galerie .palette {
   width: 100%;
-  aspect-ratio: 1 / 1;      /* cadre carré */
+  aspect-ratio: 1 / 1;
   margin: 0;
   background: #000000;
   overflow: hidden;
 }
-
 .galerie .palette img,
 .galerie .palette video {
   width: 100%;
   height: 100%;
-  object-fit: cover;        /* remplit le carré (coupe un peu les bords) */
+  object-fit: cover;
   display: block;
 }
-
-/* ===== BOUTONS HERO CARTOGRAPHIE ===== */
 .hero_texte .hero_boutons {
   display: flex;
   flex-direction: row;
@@ -613,7 +501,6 @@ h2 em,
   gap: 12px;
   margin-top: 16px;
 }
-
 .hero_boutons .bouton-principal {
   background: #d90000;
   color: #ffffff;
@@ -622,97 +509,56 @@ h2 em,
   display: inline-block;
   white-space: nowrap;
 }
-
 .hero_boutons .bouton-principal.bleu {
   background: #062a6f;
   color: #ffffff;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
-/* =========================================================
-   PAGE FOSSE
-   ========================================================= */
-
-/* Titre en haut : 2 colonnes */
+/* ===== PAGE FOSSE ===== */
 .fosse_titre {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Accordéon des horizons : 2 colonnes */
 #horizons {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Grille de la galerie : 2 colonnes */
-.galerie {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.galerie .palette {
-  height: 280px;
-  margin: 0;
-  background: #000000;
-  overflow: hidden;
-}
-
-.galerie .palette img,
-.galerie .palette video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* =========================================================
-   PAGE CONTACT
-   ========================================================= */
+/* ===== PAGE CONTACT ===== */
 .contact {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Le grand titre "Parlez Au Équipe..." */
 .contact .titre {
   font-size: 48px;
   font-weight: 500;
   line-height: 1.12;
   margin: 0 0 16px;
 }
-
-/* Le formulaire */
 .cadre {
   background: #ffffff;
   border: 1px solid #dee2e6;
   padding: 32px 24px;
 }
-
 .cadre h2 {
   font-size: 24px;
   margin-bottom: 8px;
 }
-
 .champ {
   display: flex;
   flex-direction: column;
   margin-bottom: 16px;
 }
-
 label {
   font-weight: 500;
   margin-bottom: 4px;
 }
-
 input,
 select,
 textarea {
@@ -722,15 +568,6 @@ textarea {
   background: #ffffff;
   width: 100%;
 }
-
-/* Les deux champs côte à côte (nom + email) */
-.duo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-
-/* Bouton du formulaire */
 .cadre button[type="submit"] {
   background: #d90000;
   color: #ffffff;
@@ -738,35 +575,16 @@ textarea {
   padding: 12px 24px;
   cursor: pointer;
 }
-
 .cadre button[type="submit"]:hover {
   background: #000000;
 }
-
-/* Message de retour */
-.erreur {
-  color: #d90000;
-  font-weight: 700;
-}
-
-.succes {
-  color: #146c2e;
-  font-weight: 700;
-}
-
-/* =========================================================
-   PAGE RECOMMANDATION
-   ========================================================= */
-
-/* Le bloc principal : 2 colonnes */
+/* ===== PAGE RECOMMANDATION ===== */
 .bande.claire.deux {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: start;
 }
-
-/* Colonne gauche : titre */
 .bande.claire.deux .titre {
   font-size: 48px;
   font-weight: 500;
@@ -780,34 +598,25 @@ textarea {
   margin: 0 0 24px;
   color: #1b1b1b;
 }
-/* Petit texte sous le titre */
 .bande.claire.deux p {
   max-width: 420px;
   color: #1b1b1b;
 }
-
-/* Le cadre du formulaire à droite */
 .bande.claire.deux .cadre {
   background: #ffffff;
   border: 1px solid #dee2e6;
   padding: 32px;
 }
-
-/* Espacement entre les champs */
 .bande.claire.deux .champ {
   display: flex;
   flex-direction: column;
   margin-bottom: 24px;
 }
-
-/* Labels */
 .bande.claire.deux label {
   font-size: 14px;
   font-weight: 500;
   margin-bottom: 8px;
 }
-
-/* Champs (select, input) */
 .bande.claire.deux select,
 .bande.claire.deux input {
   font: inherit;
@@ -816,8 +625,6 @@ textarea {
   border-radius: 4px;
   background: #ffffff;
 }
-
-/* Le bouton rouge qui prend toute la largeur */
 .bande.claire.deux .cadre button {
   width: 100%;
   background: #d90000;
@@ -828,124 +635,55 @@ textarea {
   font-weight: 500;
   cursor: pointer;
 }
-
 .bande.claire.deux .cadre button:hover {
   background: #000000;
 }
-/* =========================================================
-   PAGE ANALYSES
-   ========================================================= */
-
-/* Tableau */
+/* ===== PAGE ANALYSES ===== */
 .defilement {
   overflow-x: auto;
 }
-
 table {
   width: 100%;
   border-collapse: collapse;
   background: #ffffff;
   color: #1b1b1b;
 }
-
-th, td {
+th,
+td {
   border: 1px solid #dee2e6;
   padding: 8px;
   text-align: left;
 }
-
 th {
   background: #f4f4f4;
 }
-
 caption {
   font-style: italic;
   text-align: left;
   margin-bottom: 8px;
 }
-
-/* =========================================================
-   CARTE DE PROFIL (page À propos)
-   ========================================================= */
-.carte_profil {
-  position: relative;
-  max-width: 420px;
-  background: #ffffff;
-  border: 1px solid #dee2e6;
-  border-radius: 12px;
-  overflow: hidden;
+/* ===== PAGE À PROPOS ===== */
+.profil_haut {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 32px;
+  align-items: start;
   margin-bottom: 32px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-
-/* Bannière en haut */
-.banniere_profil {
-  width: 100%;
-  height: 110px;
-  background: #0c0d11;
-  overflow: hidden;
-}
-
-.banniere_profil img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* Photo de profil ronde qui chevauche la bannière */
 .photo_profil {
-  width: 120px;
-  height: 120px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
-  border: 4px solid #ffffff;
-  background: #ffffff;
   overflow: hidden;
-  margin-top: -60px;
-  margin-left: 24px;
+  background: #ffffff;
+  margin: 0 auto;
 }
-
 .photo_profil img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-
-/* Infos texte */
-.infos_profil {
-  padding: 16px 24px 24px;
-}
-
-.infos_profil h3 {
-  font-size: 24px;
-  font-weight: 500;
-  margin: 0 0 8px;
-  color: #1b1b1b;
-}
-
-.titre_profil {
-  font-size: 15px;
-  color: #1b1b1b;
-  margin: 0 0 4px;
-}
-
-.lieu_profil {
-  font-size: 14px;
-  color: #666666;
-  margin: 0 0 12px;
-}
-
-.ecole_profil {
-  font-size: 14px;
-  font-weight: 500;
-  color: #1b1b1b;
-  margin: 0;
-}
-
-/* =========================================================
-   ÉQUIPE (3 photos carrées)
-   ========================================================= */
 .equipe {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
@@ -953,7 +691,6 @@ caption {
   margin-top: 16px;
   margin-bottom: 32px;
 }
-
 .equipe .palette {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -961,19 +698,13 @@ caption {
   background: #000000;
   overflow: hidden;
 }
-
 .equipe .palette img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-
-/* Responsive : 1 colonne sur mobile */
-
-/* =========================================================
-   RESPONSIVE (mobile)
-   ========================================================= */
+/* ===== RESPONSIVE ===== */
 @media (max-width: 959px) {
   .deux,
   .trois,
@@ -993,78 +724,59 @@ caption {
   .bande {
     padding: 48px 20px;
   }
-}
-@media (max-width: 639px) {
-  .js .bouton-menu {
-    display: block;
-  }
-  .js .menu_principal {
-    display: none;
-    width: 100%;
-  }
-  .js .menu_principal.ouvert {
-    display: block;
-  }
-  .js .menu_principal.ouvert ul {
-    flex-direction: column;
-    margin-top: 12px;
-  }
-}
-@media (max-width: 959px) {
   #mission,
   .galerie_bloc .deux {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
   .galerie {
     grid-template-columns: 1fr;
   }
-
   .hero_page {
     height: 420px;
   }
-
   .hero_texte h1 {
     font-size: 36px;
   }
-
   .hero_texte .accroche {
     font-size: 22px;
   }
-   .fosse_titre,
+  .fosse_titre,
   #horizons {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
-  .galerie {
-    grid-template-columns: 1fr;
-  }
-   .contact {
+  .contact {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
-  .duo {
-    grid-template-columns: 1fr;
-  }
-
   .contact .titre {
     font-size: 36px;
   }
-   .bande.claire.deux {
+  .bande.claire.deux {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-
   .bande.claire.deux .titre {
     font-size: 36px;
   }
-}
-@media (max-width: 959px) {
+  .profil_haut {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
   .equipe {
     grid-template-columns: 1fr;
   }
 }
-
+@media (min-width: 960px) {
+  .script_actif .bouton-menu {
+    display: none;
+  }
+  .script_actif .menu_principal {
+    display: block;
+    width: auto;
+  }
+  .script_actif .menu_principal.ouvert ul {
+    flex-direction: row;
+  }
+}

@@ -13,11 +13,8 @@
 
   <!-- ===== EN-TÊTE ===== -->
   <header class="en_tete">
-
     <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
-
     <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
-
     <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -29,94 +26,69 @@
         <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
-
   </header>
 
   <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
 
-    <section class="bande">
+    <!-- ===== SECTION ROSE : PROFIL + CONTEXTE + ÉQUIPE + LIENS ===== -->
+    <section class="bande rose">
 
-      <h1>À propos</h1>
+      <!-- Bloc profil : photo ronde à gauche + texte à droite -->
+      <div class="profil_haut">
 
-      <h2>Qui suis-je ?</h2>
-
-      <!-- Carte de présentation style LinkedIn -->
-      <div class="carte_profil">
-
-        <!-- Bannière en haut -->
-        <div class="banniere_profil">
-          <img src="../images/banniere-profil.jpg" alt="Bannière de profil">
-        </div>
-
-        <!-- Photo de profil ronde qui chevauche -->
         <div class="photo_profil">
-          <img src="../images/photo-profil.jpg" alt="Photo de VIEGNEKOU Koffi Bogar">
+          <img src="../images/Profil.jpg" alt="Photo de VIEGNEKOU Koffi Bogar">
         </div>
 
-        <!-- Infos -->
-        <div class="infos_profil">
-          <h3>VIEGNEKOU Koffi Bogar</h3>
-          <p class="titre_profil">Étudiant en Pédologie | Passionné par l'agronomie</p>
-          <p class="lieu_profil">Lomé, Région Maritime</p>
-          <p class="ecole_profil">IPNET Institute of Technology</p>
+        <div class="texte_profil">
+          <p>
+            Je m'appelle VIEGNEKOU Koffi Bogar. Je suis étudiant à Digital Farming School de Yamoussoukro, une école tournée vers l'agriculture numérique et les technologies appliquées au terrain. Passionné par l'agronomie, la pédologie et les outils numériques, j'ai réalisé le projet CartoDrone dans le cadre du cours de pédologie (Brief 3, Sprint 2, décembre 2026).
+          </p>
+          <p>
+            Ce brief me permet de relier deux domaines complémentaires :
+          </p>
+          <ul>
+            <li><strong>L'agriculture numérique :</strong> cartographie par drone, capteurs, orthomosaïque, analyse de données.</li>
+            <li><strong>La science du sol :</strong> fosse pédologique, observation des horizons, analyses physico-chimiques, recommandation de cultures.</li>
+          </ul>
+          <p>Ce site est le résultat concret de ce travail de terrain.</p>
         </div>
 
       </div>
 
+      <!-- Contexte du projet -->
       <h2>Le contexte du projet</h2>
       <p>
-        Le projet a été mené sur une parcelle située à [lieu].
-        La mission combine trois étapes :
-        un vol de drone pour cartographier le terrain,
-        le creusement d'une fosse pédologique pour observer les horizons du sol,
-        et des analyses physico-chimiques pour connaître les éléments nutritifs.
+        Le projet a été mené sur une parcelle située derrière le bâtiment de la DFS. La mission combine trois étapes : un vol de drone pour cartographier le terrain, le creusement d'une fosse pédologique pour observer les horizons du sol, et des analyses physico-chimiques pour connaître les éléments nutritifs.
       </p>
 
+      <!-- Partenaires du terrain -->
       <h2>Partenaires du terrain</h2>
       <p>
-        Ce travail a été réalisé avec l'aide de [nom des partenaires / encadrant / école].
-        Le terrain a été mis à disposition par [nom du propriétaire ou de l'exploitation].
+        Ce travail a été réalisé avec l'aide de mes camarades de groupe B2 et A2 avec l'appui des coachs : Dr GOLE Bi & TOURE Guy-Pacome.
       </p>
 
-      <h2>L'équipe sur le terrain</h2>
-
+      <!-- 3 photos d'équipe -->
       <div class="equipe">
-
         <figure class="palette">
-          <img src="../images/equipe-1.jpg" alt="L'équipe devant la fosse">
+          <img src="../images/Equipe.jpg" alt="L'équipe autour de la fosse">
         </figure>
-
         <figure class="palette">
-          <img src="../images/equipe-2.jpg" alt="L'équipe en pleine observation">
+          <img src="../images/fosse see.jpg" alt="L'équipe devant la fosse">
         </figure>
-
         <figure class="palette">
-          <img src="../images/equipe-3.jpg" alt="L'équipe autour du matériel">
+          <video controls src="../videos/Arangement.mp4"></video>
         </figure>
-
       </div>
 
-      <h2>Sources des données</h2>
-      <ul>
-        <li>Analyses du sol : résultats de laboratoire et mesures sur le terrain</li>
-        <li>Données agronomiques : fiches techniques et cours de pédologie</li>
-        <li>Références : IGN (cartographie), FAO (sols), GIS Sol (analyses)</li>
-      </ul>
-
-      <h2>Crédits images et vidéos</h2>
-      <ul>
-        <li>Photos et vidéos : réalisées par l'auteur lors des sorties sur le terrain</li>
-        <li>Polices : Barlow (Google Fonts)</li>
-        <li>Icônes : caractères Unicode</li>
-      </ul>
-
+      <!-- Liens -->
       <h2 id="ressources">Liens</h2>
-      <ul>
-        <li><a href="#">Dépôt GitHub</a></li>
-        <li><a href="#">Site en ligne</a></li>
-        <li><a href="#">Maquette Figma</a></li>
-      </ul>
+      <p>
+        <strong>Dépôt GitHub :</strong> <a href="https://github.com/ViegneKou/Mon-brief-3.git" target="_blank" rel="noopener">https://github.com/ViegneKou/Mon-brief-3.git</a><br>
+        <strong>Site en ligne :</strong> <a href="#" target="_blank" rel="noopener">— à compléter —</a><br>
+        <strong>Maquette Figma :</strong> <a href="https://www.figma.com/proto/YM1dmu8131X1cg3MCZslCv/Sans-titre?page-id=0%3A1%3Fnode-id%3D1-2&p=f&viewport=8%2C169%2C0.58&t=plY2Gqmaq4cJEIHu-1&scaling=min-zoom&content-scaling=fixed&node-id=355-2" target="_blank" rel="noopener">Voir la maquette Figma</a>
+      </p>
 
     </section>
 
@@ -124,23 +96,19 @@
 
   <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
-
     <div>
       <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
       <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
     </div>
-
     <p class="liens-pied">
       <a href="../pages/a-propos.html">À propos</a>
       <a href="../pages/contact.html">Contact</a>
       <a href="../pages/a-propos.html#ressources">Ressources</a>
     </p>
-
     <div>
       <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
       <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
     </div>
-
   </footer>
 
 </body>
