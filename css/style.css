@@ -69,7 +69,6 @@ a {
 ul {
   padding-left: 20px;
 }
-/* ===== TITRE CACHÉ ===== */
 .titre {
   position: absolute;
   width: 1px;
@@ -77,7 +76,6 @@ ul {
   overflow: hidden;
   clip-path: inset(50%);
 }
-/* ===== EN-TÊTE ===== */
 .en_tete {
   background: #000000;
   color: #ffffff;
@@ -127,7 +125,7 @@ ul {
 .menu_principal a:hover {
   text-decoration: underline;
 }
-/* ===== MENU MOBILE (JS actif) ===== */
+/* Menu Responsive pour mobile (JS  */
 .script_actif .bouton-menu {
   display: block;
 }
@@ -142,7 +140,7 @@ ul {
   flex-direction: column;
   margin-top: 12px;
 }
-/* ===== CONTENU GÉNÉRAL ===== */
+/* CONTENU GÉNÉRAL */
 .bande {
   padding: 64px 40px;
 }
@@ -170,7 +168,6 @@ ul {
   background: #062a6f;
   color: #ffffff;
 }
-/* ===== GRILLES ===== */
 .categories {
   display: grid;
   gap: 0;
@@ -203,7 +200,6 @@ ul {
   grid-template-columns: 1fr 1fr;
   gap: 32px;
 }
-/* ===== TYPOGRAPHIE ===== */
 .mini_titre {
   font-size: 14px;
   font-weight: 500;
@@ -238,7 +234,7 @@ h2 em,
   font-weight: 500;
   text-underline-offset: 5px;
 }
-/* ===== HERO ===== */
+/* Partie Hero */
 .hero {
   position: relative;
   width: 100%;
@@ -256,6 +252,7 @@ h2 em,
   height: 100%;
   object-fit: cover;
 }
+/*Parti de defilement des image dans le hero de l'acceuil*/
 .diapo {
   opacity: 0;
   transition: opacity 0.7s;
@@ -278,7 +275,6 @@ h2 em,
   padding: 8px 14px;
   cursor: pointer;
 }
-/* ===== BOUTONS ===== */
 .bouton-explorer_catographie {
   display: inline-block;
   background: #d90000;
@@ -292,12 +288,12 @@ h2 em,
 .bouton-explorer_catographie:hover {
   background: #000000;
 }
-/* ===== COLONNES FOSSE ===== */
+/* Disposition des texte dans le menu fosse*/
 .colonne_fosse {
   border-left: 1px solid #444444;
   padding-left: 20px;
 }
-/* ===== ONGLETS ===== */
+/* les grille de l'aceuil de la partie analyse actif à allimenter dans le js */
 .panneau {
   display: none;
 }
@@ -337,7 +333,7 @@ h2 em,
 .script_actif .panneau.actif {
   display: block;
 }
-/* ===== PALETTES RECO ===== */
+/* les larreaux dans l'acceuil partie bleue recommandation */
 .palette-reco {
   border: 1px solid #ffffff;
   background: #1a3a7a;
@@ -345,7 +341,7 @@ h2 em,
   font-size: 14px;
   color: #ffffff;
 }
-/* ===== PIED ===== */
+/* pied de page */
 .pied {
   background: #000000;
   color: #ffffff;
@@ -378,15 +374,6 @@ h2 em,
 .nom {
   display: flex;
   text-align: left;
-}
-/* ===== CLASSES JS ===== */
-.erreur {
-  color: #d90000;
-  font-weight: 700;
-}
-.succes {
-  color: #146c2e;
-  font-weight: 700;
 }
 /* ===== PAGE CARTOGRAPHIE ===== */
 .hero_page {
@@ -453,9 +440,6 @@ h2 em,
   list-style: none;
   display: flex;
   align-items: center;
-}
-.accordeon summary::-webkit-details-marker {
-  display: none;
 }
 .accordeon summary span {
   color: #d90000;
