@@ -11,14 +11,9 @@
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-
-  <!-- ===== EN-TÊTE ===== -->
   <header class="en_tete">
-
     <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
-
     <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
-
     <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
@@ -30,32 +25,21 @@
         <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
-
   </header>
-
-  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-
-    <!-- ===== BLOC PRINCIPAL : 2 COLONNES ===== -->
     <section class="bande claire deux">
-
-      <!-- Colonne gauche : texte -->
       <div>
         <h1 class="mini_titre">Outil de recommandation</h1>
         <p class="lome">Un sol adapté.<br>Une culture réfléchie</p>
         <p>Choisissez une culture et la texture dominante : l'outil les compare aux analyses du sol et calcule les apports.</p>
       </div>
-
-      <!-- Colonne droite : formulaire -->
       <form id="formulaire-recommandation" class="cadre large">
-
         <div class="champ">
           <label for="choix-culture">Culture envisagée</label>
           <select id="choix-culture" name="culture" required>
             <option value="">— Choisir une culture —</option>
           </select>
         </div>
-
         <div class="champ">
           <label for="choix-texture">Texture dominante du sol</label>
           <select id="choix-texture" name="texture">
@@ -66,34 +50,24 @@
             <option value="argileuse">Argileuse</option>
           </select>
         </div>
-
         <button type="submit">Examiner la culture</button>
-
       </form>
-
     </section>
   </main>
-
-  <!-- ===== PIED DE PAGE ===== -->
   <footer class="pied">
-
     <div>
       <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
       <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
     </div>
-
     <p class="liens-pied">
       <a href="../pages/a-propos.html">À propos</a>
       <a href="../pages/contact.html">Contact</a>
       <a href="../pages/a-propos.html#ressources">Ressources</a>
     </p>
-
     <div>
       <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
-      <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+      <img class="reseaux-image" src="../images/reseau.png" alt="Nos réseaux sociaux">
     </div>
-
   </footer>
-
 </body>
 </html>

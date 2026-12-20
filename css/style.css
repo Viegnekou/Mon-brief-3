@@ -832,8 +832,144 @@ textarea {
 .bande.claire.deux .cadre button:hover {
   background: #000000;
 }
+/* =========================================================
+   PAGE ANALYSES
+   ========================================================= */
 
+/* Tableau */
+.defilement {
+  overflow-x: auto;
+}
 
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  color: #1b1b1b;
+}
+
+th, td {
+  border: 1px solid #dee2e6;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #f4f4f4;
+}
+
+caption {
+  font-style: italic;
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+/* =========================================================
+   CARTE DE PROFIL (page À propos)
+   ========================================================= */
+.carte_profil {
+  position: relative;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Bannière en haut */
+.banniere_profil {
+  width: 100%;
+  height: 110px;
+  background: #0c0d11;
+  overflow: hidden;
+}
+
+.banniere_profil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Photo de profil ronde qui chevauche la bannière */
+.photo_profil {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background: #ffffff;
+  overflow: hidden;
+  margin-top: -60px;
+  margin-left: 24px;
+}
+
+.photo_profil img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Infos texte */
+.infos_profil {
+  padding: 16px 24px 24px;
+}
+
+.infos_profil h3 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 8px;
+  color: #1b1b1b;
+}
+
+.titre_profil {
+  font-size: 15px;
+  color: #1b1b1b;
+  margin: 0 0 4px;
+}
+
+.lieu_profil {
+  font-size: 14px;
+  color: #666666;
+  margin: 0 0 12px;
+}
+
+.ecole_profil {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1b1b1b;
+  margin: 0;
+}
+
+/* =========================================================
+   ÉQUIPE (3 photos carrées)
+   ========================================================= */
+.equipe {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+  margin-bottom: 32px;
+}
+
+.equipe .palette {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  background: #000000;
+  overflow: hidden;
+}
+
+.equipe .palette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive : 1 colonne sur mobile */
 
 /* =========================================================
    RESPONSIVE (mobile)
@@ -926,3 +1062,9 @@ textarea {
     font-size: 36px;
   }
 }
+@media (max-width: 959px) {
+  .equipe {
+    grid-template-columns: 1fr;
+  }
+}
+

@@ -1,43 +1,231 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Résultats et interprétation des analyses physico-chimiques du sol de la parcelle : pH, azote, phosphore, potassium, matière organique.">
   <title>Analyses du sol — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+  <header class="en_tete">
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+    <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html" aria-current="page">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../pages/analyses.html" aria-current="page">Analyses</a></li>
+        <li><a href="../pages/fosse.html">Fosse</a></li>
+        <li><a href="../pages/cartographie.html">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco">Recommandation</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
   </header>
-
   <main>
-    <h1>Analyses du sol</h1>
-
-    <!-- TODO :
-      Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
-      phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
-      Ajoutez au moins un lien vers une ressource web fiable.
-      Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
-    -->
-  </main>
-
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+    <section class="bande claire rose">
+      <h1>Les analyses physico-chimiques du sol</h1>
+      <h2>Pourquoi analyser le sol ?</h2>
+      <p>Les analyses mesurent les éléments nutritifs disponibles et les propriétés physiques, et alimentent l'outil de recommandation.</p>
+    </section>
+    <section class="bande rose">
+      <h2>Résultats</h2>
+      <div class="tableau">
+        <table>
+          <caption>Résultats d'analyse — échantillon prélevé à 0–25 cm</caption>
+          <thead>
+            <tr>
+              <th scope="col">Paramètre</th>
+              <th scope="col">Valeur</th>
+              <th scope="col">Unité</th>
+              <th scope="col">Interprétation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">pH eau</th>
+              <td>6,2</td>
+              <td>—</td>
+              <td>Légèrement acide, convenable</td>
+            </tr>
+            <tr>
+              <th scope="row">Azote (N)</th>
+              <td>45</td>
+              <td>kg/ha</td>
+              <td>Faible</td>
+            </tr>
+            <tr>
+              <th scope="row">Phosphore (P₂O₅)</th>
+              <td>28</td>
+              <td>kg/ha</td>
+              <td>Moyen</td>
+            </tr>
+            <tr>
+              <th scope="row">Potassium (K₂O)</th>
+              <td>60</td>
+              <td>kg/ha</td>
+              <td>Moyen</td>
+            </tr>
+            <tr>
+              <th scope="row">Matière organique</th>
+              <td>2,1</td>
+              <td>%</td>
+              <td>Correcte</td>
+            </tr>
+            <tr>
+              <th scope="row">Texture</th>
+              <td>limono-argileuse</td>
+              <td>—</td>
+              <td>Bonne rétention</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+<section class="bande rose">
+  <h2>Les quatre familles de grandeurs et unités</h2>
+  <div class="defilement">
+    <table>
+      <caption>Grandeurs et unités de base</caption>
+      <thead>
+        <tr>
+          <th scope="col">Grandeur</th>
+          <th scope="col">Unité de base</th>
+          <th scope="col">Unités usuelles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Longueur</th>
+          <td>mètre (m)</td>
+          <td>mm, cm, m, km</td>
+        </tr>
+        <tr>
+          <th scope="row">Aire</th>
+          <td>mètre carré (m²)</td>
+          <td>m², are (a) = 100 m², hectare (ha) = 10 000 m², km²</td>
+        </tr>
+        <tr>
+          <th scope="row">Volume</th>
+          <td>mètre cube (m³)</td>
+          <td>mL, L = 1 dm³, m³</td>
+        </tr>
+        <tr>
+          <th scope="row">Masse</th>
+          <td>kilogramme (kg)</td>
+          <td>mg, g, kg, tonne (t) = 1 000 kg</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Facteurs de conversion</h2>
+  <div class="defilement">
+    <table>
+      <caption>Tableau des facteurs de conversion</caption>
+      <thead>
+        <tr>
+          <th scope="col">De → Vers</th>
+          <th scope="col">Opération</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ha → m²</td>
+          <td>× 10 000</td>
+        </tr>
+        <tr>
+          <td>m² → ha</td>
+          <td>÷ 10 000</td>
+        </tr>
+        <tr>
+          <td>a → m²</td>
+          <td>× 100</td>
+        </tr>
+        <tr>
+          <td>km² → ha</td>
+          <td>× 100</td>
+        </tr>
+        <tr>
+          <td>m³ → L</td>
+          <td>× 1 000</td>
+        </tr>
+        <tr>
+          <td>L → m³</td>
+          <td>÷ 1 000</td>
+        </tr>
+        <tr>
+          <td>L → mL</td>
+          <td>× 1 000</td>
+        </tr>
+        <tr>
+          <td>t → kg</td>
+          <td>× 1 000</td>
+        </tr>
+        <tr>
+          <td>kg → t</td>
+          <td>÷ 1 000</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Égalités à connaître par cœur</h2>
+  <div class="defilement">
+    <table>
+      <caption>Égalités de conversion</caption>
+      <thead>
+        <tr>
+          <th scope="col">Conversion</th>
+          <th scope="col">Égalité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 ha</td>
+          <td>= 100 a = 10 000 m²</td>
+        </tr>
+        <tr>
+          <td>1 km²</td>
+          <td>= 100 ha</td>
+        </tr>
+        <tr>
+          <td>1 m³</td>
+          <td>= 1 000 L</td>
+        </tr>
+        <tr>
+          <td>1 L</td>
+          <td>= 1 dm³ = 1 000 mL</td>
+        </tr>
+        <tr>
+          <td>1 t</td>
+          <td>= 1 000 kg</td>
+        </tr>
+        <tr>
+          <td>1 L d'eau</td>
+          <td>= 1 kg</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Ressource</h2>
+    <p><a href="https://www.gissol.fr/" target="_blank" rel="noopener">GIS Sol</a></p>
+</section>
+  <footer class="pied">
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+      <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
+    </div>
+    <p class="liens-pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="../images/reseau.png" alt="Nos réseaux sociaux">
+    </div>
   </footer>
 </body>
 </html>

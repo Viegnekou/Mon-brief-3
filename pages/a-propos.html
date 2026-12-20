@@ -1,42 +1,147 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
-  <meta name="description" content="Le projet CartoDrone : contexte, auteur, partenaires, sources et crédits.">
   <title>À propos — CartoDrone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&display=swap">
   <link rel="stylesheet" href="../css/style.css">
   <script src="../js/script.js" defer></script>
 </head>
 <body>
-  <header>
-    <a href="../index.html">CartoDrone</a>
-    <nav aria-label="Menu principal">
+
+  <!-- ===== EN-TÊTE ===== -->
+  <header class="en_tete">
+
+    <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+
+    <button type="button" id="bouton-menu" class="bouton-menu" aria-expanded="false" aria-controls="menu-principal">☰ Menu</button>
+
+    <nav id="menu_principal" class="menu_principal" aria-label="Menu principal">
       <ul>
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="cartographie.html">Cartographie</a></li>
-        <li><a href="fosse.html">Fosse pédologique</a></li>
-        <li><a href="analyses.html">Analyses du sol</a></li>
-        <li><a href="recommandation.html">Recommandation</a></li>
-        <li><a href="a-propos.html" aria-current="page">À propos</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a href="../pages/analyses.html">Analyses</a></li>
+        <li><a href="../pages/fosse.html">Fosse</a></li>
+        <li><a href="../pages/cartographie.html">Cartographie</a></li>
+        <li><a href="../pages/a-propos.html" aria-current="page">À propos</a></li>
+        <li><a href="../pages/recommandation.html" class="lien-reco">Recommandation</a></li>
+        <li><a href="../pages/contact.html">Contact</a></li>
       </ul>
     </nav>
+
   </header>
 
+  <!-- ===== CONTENU PRINCIPAL ===== -->
   <main>
-    <h1>À propos</h1>
 
-    <!-- TODO :
-      Présentez-vous, le contexte du projet (formation, cours de pédologie),
-      les partenaires du terrain, les sources de vos données et les crédits
-      des images et des vidéos.
-    -->
+    <section class="bande">
+
+      <h1>À propos</h1>
+
+      <h2>Qui suis-je ?</h2>
+
+      <!-- Carte de présentation style LinkedIn -->
+      <div class="carte_profil">
+
+        <!-- Bannière en haut -->
+        <div class="banniere_profil">
+          <img src="../images/banniere-profil.jpg" alt="Bannière de profil">
+        </div>
+
+        <!-- Photo de profil ronde qui chevauche -->
+        <div class="photo_profil">
+          <img src="../images/photo-profil.jpg" alt="Photo de VIEGNEKOU Koffi Bogar">
+        </div>
+
+        <!-- Infos -->
+        <div class="infos_profil">
+          <h3>VIEGNEKOU Koffi Bogar</h3>
+          <p class="titre_profil">Étudiant en Pédologie | Passionné par l'agronomie</p>
+          <p class="lieu_profil">Lomé, Région Maritime</p>
+          <p class="ecole_profil">IPNET Institute of Technology</p>
+        </div>
+
+      </div>
+
+      <h2>Le contexte du projet</h2>
+      <p>
+        Le projet a été mené sur une parcelle située à [lieu].
+        La mission combine trois étapes :
+        un vol de drone pour cartographier le terrain,
+        le creusement d'une fosse pédologique pour observer les horizons du sol,
+        et des analyses physico-chimiques pour connaître les éléments nutritifs.
+      </p>
+
+      <h2>Partenaires du terrain</h2>
+      <p>
+        Ce travail a été réalisé avec l'aide de [nom des partenaires / encadrant / école].
+        Le terrain a été mis à disposition par [nom du propriétaire ou de l'exploitation].
+      </p>
+
+      <h2>L'équipe sur le terrain</h2>
+
+      <div class="equipe">
+
+        <figure class="palette">
+          <img src="../images/equipe-1.jpg" alt="L'équipe devant la fosse">
+        </figure>
+
+        <figure class="palette">
+          <img src="../images/equipe-2.jpg" alt="L'équipe en pleine observation">
+        </figure>
+
+        <figure class="palette">
+          <img src="../images/equipe-3.jpg" alt="L'équipe autour du matériel">
+        </figure>
+
+      </div>
+
+      <h2>Sources des données</h2>
+      <ul>
+        <li>Analyses du sol : résultats de laboratoire et mesures sur le terrain</li>
+        <li>Données agronomiques : fiches techniques et cours de pédologie</li>
+        <li>Références : IGN (cartographie), FAO (sols), GIS Sol (analyses)</li>
+      </ul>
+
+      <h2>Crédits images et vidéos</h2>
+      <ul>
+        <li>Photos et vidéos : réalisées par l'auteur lors des sorties sur le terrain</li>
+        <li>Polices : Barlow (Google Fonts)</li>
+        <li>Icônes : caractères Unicode</li>
+      </ul>
+
+      <h2 id="ressources">Liens</h2>
+      <ul>
+        <li><a href="#">Dépôt GitHub</a></li>
+        <li><a href="#">Site en ligne</a></li>
+        <li><a href="#">Maquette Figma</a></li>
+      </ul>
+
+    </section>
+
   </main>
 
-  <footer>
-    <p>CartoDrone · Brief 3 · Décembre 2026 · <!-- TODO : votre prénom et votre nom --></p>
+  <!-- ===== PIED DE PAGE ===== -->
+  <footer class="pied">
+
+    <div>
+      <a class="logo" href="../index.html" aria-label="CartoDrone, accueil"><img src="../images/logo.png" alt="Logo CartoDrone"></a>
+      <p><strong>VIEGNEKOU Koffi Bogar</strong><br>Brief 3<br>Décembre 2026</p>
+    </div>
+
+    <p class="liens-pied">
+      <a href="../pages/a-propos.html">À propos</a>
+      <a href="../pages/contact.html">Contact</a>
+      <a href="../pages/a-propos.html#ressources">Ressources</a>
+    </p>
+
+    <div>
+      <p><a href="mailto:cartodrone@gmail.com">cartodrone@gmail.com</a></p>
+      <img class="reseaux-image" src="../images/reseaux.png" alt="Nos réseaux sociaux">
+    </div>
+
   </footer>
+
 </body>
 </html>
